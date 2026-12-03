@@ -2,6 +2,7 @@
   "name": "Soroban Sensei — Daily Soroban & Mental Math",
   "short_name": "Soroban Sensei",
   "description": "A focused daily soroban (Japanese abacus) and anzan mental-math trainer: a guided 25-minute routine with adaptive difficulty, listening practice, and a bead coach.",
+  "id": "/soroban-sensei/index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -10,6 +11,9 @@
   "theme_color": "#1a1a2e",
   "lang": "en",
   "categories": ["education"],
+  "screenshots": [
+    { "src": "warm-up-on-phone.png", "sizes": "1439x2881", "type": "image/png", "form_factor": "narrow", "label": "The first timed warm-up problem in the guided routine on a phone" }
+  ],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

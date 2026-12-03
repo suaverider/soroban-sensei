@@ -1,6 +1,6 @@
 /* Soroban Sensei stores only its own offline launcher and icons. */
 const CACHE_PREFIX = 'soroban-sensei-';
-const CACHE = CACHE_PREFIX + 'v5';
+const CACHE = CACHE_PREFIX + 'v6';
 const CORE = new Set([
   './',
   './index.html',
