@@ -1,0 +1,20 @@
+TITLE
+Jackpond Pond Fishing
+
+SHORT LINE
+A little boat, a big pond, and one fish at a time. Cast, hook it, win the fight.
+
+DESCRIPTION
+Jackpond Pond Fishing is a relaxed 3D fishing game. Drive your little boat out on the pond and cast your line. Steer the bait to a fish, hook it, then hold and release the reel to win the fight without snapping the line.
+Sell your catch and buy a longer line to reach deeper water, where bigger fish live. Upgrade your rod and reel, fill your fish book, beat the other boats in the 3-minute derby, and go after the legend fish that waits on the bottom of each lake.
+Three lakes: Grandpa's Pond, Sunset Cove and Moonlight Lake.
+
+CONTROLS
+Phone or tablet: use the stick to drive. Tap CAST. Drag left and right to steer the bait. Hold REEL to pull, let go when the bar turns red.
+Computer: W A S D or arrow keys to drive. Space (or click) to CAST and REEL. Move the mouse to steer the bait. H is the horn.
+
+TAGS
+fishing, 3D, casual, relaxing, upgrade, boat, animals, mobile
+
+CATEGORY
+Casual / Sports (fishing)
