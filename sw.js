@@ -1,6 +1,7 @@
-/* Soroban Sensei — offline service worker (cache-first). Only active when served over http(s). */
-const CACHE = 'soroban-sensei-v4';
-const CORE = [
+/* Soroban Sensei stores only its own offline launcher and icons. */
+const CACHE_PREFIX = 'soroban-sensei-';
+const CACHE = CACHE_PREFIX + 'v5';
+const CORE = new Set([
   './',
   './index.html',
   './manifest.webmanifest',
@@ -8,32 +9,34 @@ const CORE = [
   './icon-512.png',
   './icon-512-maskable.png',
   './icon-180.png'
-];
+].map((path) => new URL(path, self.registration.scope).href));
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll([...CORE].map((url) => new Request(url, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    const outdated = keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE);
+    await Promise.all(outdated.map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then((cached) =>
-      cached ||
-      fetch(e.request)
-        .then((resp) => {
-          const copy = resp.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-          return resp;
-        })
-        .catch(() => caches.match('./index.html'))
-    )
-  );
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  url.search = '';
+  url.hash = '';
+  if (!CORE.has(url.href)) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    return (await cache.match(url.href)) || fetch(event.request);
+  })());
 });

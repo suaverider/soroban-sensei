@@ -290,6 +290,9 @@ input:focus,button:focus{outline:2px solid var(--accent);outline-offset:2px}
 .welcome-research b{color:var(--teal)}
 .welcome-start{text-align:center;margin-top:32px}
 .welcome-start .btn{font-size:1.15rem;padding:16px 46px;border-radius:999px;box-shadow:0 10px 30px rgba(240,192,64,.22)}
+.welcome-workbook{max-width:32rem;margin:20px auto 0;padding:12px 16px;border:1px solid var(--ring);border-radius:var(--radius-sm);color:var(--ink2);font-size:.9rem;line-height:1.55;text-align:left}
+.welcome-workbook strong{color:var(--ink)}
+.welcome-workbook a{color:var(--teal);font-weight:600;text-underline-offset:.16em}
 .welcome-how{margin-top:24px}
 .welcome-how summary{color:var(--gold);font-weight:700;cursor:pointer;font-size:.95rem;padding:8px 0}
 .welcome-how ol{color:var(--ink2);font-size:.9rem;line-height:1.8;padding-left:20px;margin-top:8px}
@@ -403,7 +406,7 @@ Built to feel like a complete practice session, not a loose pile of drills. One 
 </div>
 
 <div class="welcome-research" style="background:var(--surface2);padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--gold);margin-bottom:12px">
-<b style="color:var(--gold)">No equipment needed for 4 of 5 phases.</b> Bead Reading, Flash Anzan, Friends of 10, and Friends of 5 are fully on-screen. The warm-up works best with a physical soroban, but you can still train effectively without it.
+<b style="color:var(--gold)">Five of the six phases work without a physical soroban.</b> Read beads on screen, practise flash and listening anzan, and find complements to five and ten. Use a physical soroban for the warm-up, or skip that phase.
 </div>
 
 <div class="welcome-research">
@@ -449,9 +452,12 @@ Built to feel like a complete practice session, not a loose pile of drills. One 
 
 <div class="welcome-start">
 <button class="btn btn-gold" id="welcomeStartBtn">Start Training &#x2192;</button>
-<div style="margin-top:14px"><a class="support-link hidden" id="supportWelcome" href="#" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-size:.92rem;font-weight:600">&#x2764; Free to use &mdash; leave a tip if it helps you</a></div>
-<div style="color:var(--ink3);font-size:.8rem;margin-top:10px">For use on computers (Windows, Mac, Chromebook). Open the file in any modern browser.</div>
-<div style="color:var(--ink3);font-size:.75rem;margin-top:8px">Version <span id="welcomeVersion">v6.2.0</span><br><b>Recommended browsers:</b> Chrome or Edge for best results. Firefox also works. Safari may clear saved progress after 7 days of inactivity, so use the Export button to back up regularly.</div>
+<p class="welcome-workbook"><strong>For parents and adult learners</strong><br>
+The seven-day workbook has printable practice pages in US Letter and A4. It comes with a desktop trainer you can use offline.<br>
+<a id="workbookWelcome" href="https://payhip.com/b/mFP0e" target="_blank" rel="noopener noreferrer">View the $5 workbook and trainer on Payhip</a></p>
+<div style="margin-top:14px"><a class="support-link hidden" id="supportWelcome" href="#" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-size:.92rem;font-weight:600">Adults 18+ can leave an optional tip on Ko-fi</a></div>
+<div style="color:var(--ink3);font-size:.8rem;margin-top:10px">Open the trainer in a browser on your phone, tablet, or computer.</div>
+<div style="color:var(--ink3);font-size:.75rem;margin-top:8px">Version <span id="welcomeVersion">v6.2.1</span><br><b>Recommended browsers:</b> Chrome or Edge for best results. Firefox also works. Safari may clear saved progress after 7 days of inactivity, so use the Export button to back up regularly.</div>
 </div>
 </div>
 
@@ -482,8 +488,8 @@ Built to feel like a complete practice session, not a loose pile of drills. One 
 <div class="flex items-center gap-sm">
 <div class="streak-badge" id="streakBadge"><span id="streakIcon">&#x1F525;</span> <span id="streakVal">0</span> day streak</div>
 <span id="pbBadge" class="pb-badge hidden">PB</span>
-<span class="version" id="buildBadge">v6.2.0</span>
-<a class="support-link hidden" id="supportHeader" href="#" target="_blank" rel="noopener" title="Support this project on Ko-fi" style="color:#000;background:linear-gradient(135deg,var(--gold),#ff9800);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px;text-decoration:none;white-space:nowrap">&#x2764; Tip</a>
+<span class="version" id="buildBadge">v6.2.1</span>
+<a class="support-link hidden" id="supportHeader" href="#" target="_blank" rel="noopener" aria-label="Optional Ko-fi tip for adults 18 and over" style="color:#000;background:linear-gradient(135deg,var(--gold),#ff9800);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px;text-decoration:none;white-space:nowrap">Tip (18+)</a>
 <a class="feedback-link hidden" id="feedbackHeader" href="#" title="Email feedback to the developer" style="color:var(--ink2);border:1px solid var(--ring2);font-weight:600;font-size:.8rem;padding:5px 12px;border-radius:999px;text-decoration:none;white-space:nowrap">&#x1F4AC; Feedback</a>
 <button class="btn btn-sm" id="helpBtn" title="How to use" style="font-size:.85rem;padding:4px 10px;border-radius:999px">?</button>
 </div>
@@ -494,7 +500,7 @@ Built to feel like a complete practice session, not a loose pile of drills. One 
 <div id="practiceHub">
 <div class="hub-title">What do you want to practice?</div>
 <button id="hubDaily" class="btn btn-gold hub-daily">Daily Course &mdash; 25 min<span class="hub-daily-sub">full classroom routine &middot; saves your progress</span></button>
-<div class="hub-free-note">Free Practice below &mdash; endless, nothing saved, nothing locked. Hit End Session whenever you want to stop.</div>
+<div class="hub-free-note">Free Practice runs until you choose End Session. Your session results are saved in this browser. You choose the difficulty each time.</div>
 <div class="hub-grid">
 <div class="hub-card">
 <div class="hub-card-name">Mental Math (Anzan)</div>
@@ -758,7 +764,7 @@ Select a level above to see details.
 <span class="reveal-badge" id="revealArea"></span>
 </div>
 <div class="rules focus-hide">
-<span class="rule-pill">Work right to left</span>
+<span class="rule-pill">Start with the highest place value</span>
 <span class="rule-pill">Carry at 10</span>
 <span class="rule-pill">Borrow if short</span>
 <span class="rule-pill">Friends of 10: 1+9, 2+8, 3+7, 4+6, 5+5</span>
@@ -955,7 +961,7 @@ Select a level above to see details.
 <div class="flex justify-between items-center wrap gap-sm" style="margin-top:20px">
 <div class="flex gap-xs wrap">
 <button class="btn" id="practiceMissBtn">Practice Missed Set</button>
-<a class="btn btn-gold support-link hidden" id="supportSummary" href="#" target="_blank" rel="noopener">&#x2764; Leave a tip</a>
+<a class="btn btn-gold support-link hidden" id="supportSummary" href="#" target="_blank" rel="noopener">Optional Ko-fi tip for adults (18+)</a>
 <a class="btn feedback-link hidden" id="feedbackSummary" href="#">&#x1F4AC; Send feedback</a>
 <a class="btn rate-link hidden" data-rate="up" href="#" title="One click — it opens a pre-written email, just press Send">&#x1F44D; Loved it</a>
 <a class="btn rate-link hidden" data-rate="down" href="#" title="One click — it opens a pre-written email, just press Send">&#x1F44E; Needs work</a>
@@ -969,7 +975,7 @@ Select a level above to see details.
 <div class="card-body" id="historyList"></div>
 </div>
 </div>
-<div class="footer">Soroban Sensei <span id="footerBuild">v6.2.0</span> &mdash; Practice daily for best results. Keyboard: Enter, H, R, S, Arrow keys. <a id="supportFooter" class="support-link hidden" href="#" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">&#x2764; Support this project</a> <a id="feedbackFooter" class="feedback-link hidden" href="#" style="color:var(--teal);text-decoration:none">&#x1F4AC; Send feedback</a></div>
+<div class="footer">Soroban Sensei <span id="footerBuild">v6.2.1</span> &mdash; Practice daily for best results. Keyboard: Enter, H, R, S, Arrow keys. <a id="supportFooter" class="support-link hidden" href="#" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">Optional Ko-fi tip for adults (18+)</a> <a id="feedbackFooter" class="feedback-link hidden" href="#" style="color:var(--teal);text-decoration:none">&#x1F4AC; Send feedback</a></div>
 <div class="card" style="margin:0 auto 24px;max-width:1200px">
 <div class="card-header" style="background:rgba(0,188,212,.08)">Recommended Daily Routine (25 min) &mdash; use the <span style="color:var(--gold)">Guided Routine</span> button above to auto-run this</div>
 <div class="card-body" style="font-size:.9rem;line-height:1.7;color:var(--ink2)">
@@ -1019,8 +1025,8 @@ intermediate:{label:'Intermediate (2-digit)',digits:2,chain:[4,5]},
 advanced:{label:'Advanced (3-digit)',digits:3,chain:[4,6]},
 expert:{label:'Expert (4-digit)',digits:4,chain:[5,7]}
 };
-const BUILD='v6.2.0';
-const SUPPORT_URL='https://ko-fi.com/sorobansensei'; // TODO: replace with your own tip page (e.g. https://ko-fi.com/yourname or a PayPal.me link). Set to '' to hide the tip links.
+const BUILD='v6.2.1';
+const SUPPORT_URL='https://ko-fi.com/sorobansensei';
 /* ===== STATE ===== */
 let mode='standard',difficulty='intermediate',technique='mixed';
 let adaptive=true,stayUnder100=true,allowNegatives=false,minutes=20,chainBoost=0;
@@ -1032,6 +1038,7 @@ let bpManual=load('soroban_bp_manual',true),bpPersist=false,bpMicro=false,bpHide
 let persistedMisses=load('soroban_misses',[]),practiceMissesMode=false;
 let currentStreak=0,bestSessionStreak=0;
 let spTarget=0,spScoreVal=0,spTotalVal=0,spCurrentN=null,spCurrentAns=null;
+let sprintAdvanceTimer=null,multAdvanceTimer=null;
 let spTimerId=null,spElapsed=0;
 let anzanNumbers=[],anzanAnswer=0,anzanIdx=0,anzanTimer=null;
 let anzanCorrectVal=0,anzanTotalVal=0,anzanTimeLeft=0,anzanTimerId=null,anzanPaused=false;
@@ -1468,30 +1475,47 @@ lines.push(ops[i]+' '+leftPad(nums[i],displayWidth-1));
 return{lines,answer:runningVal,width:Math.max(2,...lines.map(l=>l.length)),ops,nums};
 }
 /* ===== HINTS ===== */
-function makeHintText(p){
-const rows=['Start: set '+p.nums[0]+' on the soroban. '+describeBeads(p.nums[0])];
-let runVal=p.nums[0];
+function getRodSteps(start,op,amount){
+const digits=String(amount);
+const names=['ones','tens','hundreds','thousands'];
+const steps=[];
+let value=start;
+for(let i=0;i<digits.length;i++){
+const digit=Number(digits[i]);
+if(digit===0) continue;
+const exponent=digits.length-1-i;
+const place=10**exponent;
+const rod=Math.floor(value/place)%10;
+value+=(op==='+'?1:-1)*digit*place;
+steps.push({op,digit,name:names[exponent]||String(place)+'s',after:value,
+technique:describeComplementTechnique(op,digit,rod)});
+}
+return steps;
+}
+function describeRodStep(step){
+const move=(step.op==='+'?'Add ':'Subtract ')+step.digit+' on the '+step.name+' rod.';
+return move+(step.technique?' '+step.technique+'.':'')+' The soroban shows '+step.after+'.';
+}
+function getWorksheetRodSteps(p){
+let value=p.nums[0];
+const result=[];
 for(let i=1;i<p.nums.length;i++){
-const op=p.ops[i];
-const verb=op==='+'?'Add':'Subtract';
-const n=p.nums[i];
-const ones=n%10,tens=Math.floor(n/10)%10,huns=Math.floor(n/100)%10;
-const parts=[];
-if(ones>0){
-const onesRod=runVal%10;
-const tech=describeComplementTechnique(op,ones,onesRod);
-parts.push(verb.toLowerCase()+' '+ones+' on ones'+(tech?' — '+tech:''));
+const steps=getRodSteps(value,p.ops[i],p.nums[i]);
+result.push(...steps);
+value=p.ops[i]==='+'?value+p.nums[i]:value-p.nums[i];
 }
-if(tens>0){
-const tensRod=Math.floor(runVal/10)%10;
-const tech=describeComplementTechnique(op,tens,tensRod);
-parts.push(verb.toLowerCase()+' '+tens+' on tens'+(tech?' — '+tech:''));
+return result;
 }
-if(huns>0) parts.push(verb.toLowerCase()+' '+huns+' on hundreds');
-runVal=op==='+'?runVal+n:runVal-n;
-rows.push('Line '+(i+1)+': '+verb+' '+n+'. '+(parts.length?parts.join('; '):verb+' 0')+'. Result: '+runVal+' '+describeBeads(runVal));
+function makeHintText(p){
+const rows=['Set '+p.nums[0]+' on the soroban. '+describeBeads(p.nums[0])];
+let value=p.nums[0];
+for(let i=1;i<p.nums.length;i++){
+const verb=p.ops[i]==='+'?'Add':'Subtract';
+const steps=getRodSteps(value,p.ops[i],p.nums[i]);
+value=p.ops[i]==='+'?value+p.nums[i]:value-p.nums[i];
+rows.push('Line '+(i+1)+'. '+verb+' '+p.nums[i]+'. '+steps.map(describeRodStep).join(' ')+' '+describeBeads(value));
 }
-rows.push('\nFinal answer: '+runVal);
+rows.push('\nFinal answer: '+value);
 return rows.join('\n');
 }
 /* ===== SOROBAN RENDERING ===== */
@@ -1543,29 +1567,7 @@ fr.push(t);
 return fr;
 }
 function computeMicroFrames(p){
-const fr=[];
-const width=Math.max(p.width,String(Math.max(...p.nums,p.answer)).length,2);
-let a=p.nums[0];
-fr.push(a);
-for(let i=1;i<p.nums.length;i++){
-const op=p.ops[i],n=p.nums[i];
-const aD=numberToDigits(a,width),nD=numberToDigits(n,width);
-let carry=0;
-for(let c=width-1;c>=0;c--){
-if(op==='+'){
-const v=aD[c]+nD[c]+carry;
-aD[c]=v%10;
-carry=v>=10?1:0;
-} else {
-let v=aD[c]-nD[c]-carry;
-if(v<0){v+=10;carry=1}else carry=0;
-aD[c]=v;
-}
-fr.push(Number(aD.join('')));
-}
-a=Number(aD.join(''));
-}
-return fr;
+return [p.nums[0],...getWorksheetRodSteps(p).map(step=>step.after)];
 }
 /* ===== DOM REFS ===== */
 const problemEl=$('#problem'),ansEl=$('#answer'),revealArea=$('#revealArea'),feedbackEl=$('#feedback');
@@ -1582,6 +1584,8 @@ const anzanDotsEl=$('#anzanDots');
 const anzanFeedbackEl=$('#anzanFeedback');
 /* ===== SCREEN MANAGEMENT ===== */
 function setScreen(which){
+clearTimeout(sprintAdvanceTimer);sprintAdvanceTimer=null;
+clearTimeout(multAdvanceTimer);multAdvanceTimer=null;
 $('#setup').classList.toggle('hidden',which!=='setup');
 $('#live').classList.toggle('hidden',which!=='live');
 $('#anzanLive').classList.toggle('hidden',which!=='anzan');
@@ -1643,67 +1647,31 @@ problemEl.appendChild(div);
 });
 const rule=document.createElement('div');
 rule.className='problem-divider';
-rule.textContent='─'.repeat(Math.max(4,p.width+2));
+const width=p.width||Math.max(...p.lines.map(line=>line.length));
+rule.textContent='─'.repeat(Math.max(4,width+2));
 problemEl.appendChild(rule);
 }
 /* ===== BEAD COACH ===== */
 function getCoachExplanation(p,lineIdx){
 if(lineIdx===0) return 'Set '+p.nums[0]+' on the soroban.';
-const op=p.ops[lineIdx];
-const n=p.nums[lineIdx];
-let runVal=p.nums[0];
-for(let i=1;i<lineIdx;i++) runVal=p.ops[i]==='+'?runVal+p.nums[i]:runVal-p.nums[i];
-const ones=n%10,tens=Math.floor(n/10)%10,huns=Math.floor(n/100)%10;
-const onesRod=runVal%10,tensRod=Math.floor(runVal/10)%10;
-const parts=[];
-let onesCarry=0;
-if(ones>0){
-const onesResult=op==='+'?onesRod+ones:onesRod-ones;
-if(onesResult>=10) onesCarry=1;
-else if(onesResult<0) onesCarry=-1;
-const onesTech=describeComplementTechnique(op,ones,onesRod);
-parts.push((op==='+'?'+':'-')+ones+' on ones'+(onesTech?' ('+onesTech+')':''));
-}
-if(tens>0){
-const effectiveTensRod=clamp(tensRod+onesCarry,0,9);
-const tensTech=describeComplementTechnique(op,tens,effectiveTensRod);
-const carryNote=onesCarry!==0?' (after carry from ones)':'';
-parts.unshift((op==='+'?'+':'-')+tens+' on tens'+(tensTech?' ('+tensTech+')':'')+carryNote);
-} else if(onesCarry===1){
-parts.unshift('+1 carry to tens');
-} else if(onesCarry===-1){
-parts.unshift('-1 borrow from tens');
-}
-if(huns>0) parts.unshift((op==='+'?'+':'-')+huns+' on hundreds');
-return (op==='+'?'Add ':'Sub ')+n+': '+parts.join(', ');
+let value=p.nums[0];
+for(let i=1;i<lineIdx;i++) value=p.ops[i]==='+'?value+p.nums[i]:value-p.nums[i];
+const op=p.ops[lineIdx],amount=p.nums[lineIdx];
+const steps=getRodSteps(value,op,amount);
+return (op==='+'?'Add ':'Subtract ')+amount+'. '+steps.map(describeRodStep).join(' ');
 }
 function updateStepTag(p,idx){
 if(bpMicro){
 if(idx===0){stepTagEl.textContent='Set '+p.nums[0];stepTagEl.className='step-tag';soroCaptionEl.textContent='Set '+p.nums[0]+' on the soroban.';return}
-const width=Math.max(p.width,String(Math.max(...p.nums,p.answer)).length,2);
-let k=0;
-for(let i=1;i<p.nums.length;i++){
-for(let c=width-1;c>=0;c--){
-k++;
-if(k===idx){
-const op=p.ops[i];
-const colName=['ones','tens','hundreds','thousands'][width-1-c]||'col '+(width-c);
-stepTagEl.textContent=(op==='+'?'Add':'Sub')+' '+colName;
-stepTagEl.className='step-tag '+(op==='+'?'add':'sub');
-const colDigit=numberToDigits(p.nums[i],width)[c];
-let microCaption=(op==='+'?'Add ':'Subtract ')+p.nums[i]+', working on '+colName+' rod.';
-if(colDigit>0){
-const rodDigit=numberToDigits(frames[k-1]||0,width)[c];
-const tech=describeComplementTechnique(op,colDigit,rodDigit);
-if(tech) microCaption+='\n'+tech;
-}
-soroCaptionEl.textContent=microCaption;
-return;
-}
-}
-}
+const step=getWorksheetRodSteps(p)[idx-1];
+if(step){
+stepTagEl.textContent=(step.op==='+'?'Add ':'Subtract ')+step.name;
+stepTagEl.className='step-tag '+(step.op==='+'?'add':'sub');
+soroCaptionEl.textContent=describeRodStep(step);
+} else {
 stepTagEl.textContent='Done';stepTagEl.className='step-tag';
 soroCaptionEl.textContent='Final answer: '+p.answer;
+}
 } else {
 if(idx===0){stepTagEl.textContent='Set '+p.nums[0];stepTagEl.className='step-tag';soroCaptionEl.textContent='Set '+p.nums[0]+' on the soroban.';return}
 const op=p.ops[idx];
@@ -1719,7 +1687,7 @@ $('#bpNext').disabled=atEnd;$('#bpLast').disabled=atEnd;
 }
 function showFrame(idx){
 if(!problem||!frames.length) return;
-const width=Math.max(String(Math.max(...frames)).length,problem.width,2);
+const width=Math.max(String(Math.max(...frames)).length,problem.width||0,2);
 const prev=idx>0?valueToBeads(frames[idx-1],width):null;
 if(!bpHide){
 renderSoroban(soroEl,valueToBeads(frames[idx],width),prev,{persistHighlight:bpPersist});
@@ -1733,7 +1701,7 @@ function buildFrames(p){
 frames=bpMicro?computeMicroFrames(p):computeCoarseFrames(p);
 frameIdx=0;
 showFrame(0);
-soroCaptionEl.textContent=bpMicro?'Micro-steps: each column change shown.':'Line-steps: one press per worksheet line.';
+soroCaptionEl.textContent=bpMicro?'One step per nonzero digit, starting at the highest place.':'One step per worksheet line.';
 if(!bpManual&&running&&!isPaused&&!reducedMotion&&getSessionSurfaceMode()==='standard') play();
 }
 function stopPlayback(){if(playTimer){clearInterval(playTimer);playTimer=null}}
@@ -1780,12 +1748,14 @@ ansEl.focus();
 if(p.ops&&p.nums) buildFrames(p);
 }
 function submitAnswer(){
-if(!problem||!running||isPaused) return;
+if(!problem||problem.scored||!running||isPaused||getSessionSurfaceMode()!=='standard') return;
 const val=ansEl.value.trim();
 if(!val) return;
 const v=Number(val);
 if(isNaN(v)) return;
-const ok=v===problem.answer;
+const answered=problem;
+answered.scored=true;
+const ok=v===answered.answer;
 total++;
 const encourageMsg=['Correct!','Nice!','Well done!','Great work!','Right on!','Excellent!','Sharp!','Perfect!'];
 if(ok){
@@ -1818,11 +1788,11 @@ updateScores();
 if(!ok&&routineActive&&!reworkMode){
 // In guided mode, offer to rework missed problems (but not on a re-attempt)
 setTimeout(()=>{
-offerRework({lines:problem.lines,answer:problem.answer,ops:problem.ops,nums:problem.nums});
+if(running&&routineActive&&activePhaseKey()==='warmup'&&problem===answered) offerRework(answered);
 },700);
 } else {
 reworkMode=false;
-setTimeout(()=>{stopPlayback();beginProblem()},ok?350:650);
+setTimeout(()=>{if(running&&getSessionSurfaceMode()==='standard'&&problem===answered){stopPlayback();beginProblem()}},ok?350:650);
 }
 }
 function revealAnswer(){
@@ -1866,7 +1836,7 @@ resetSprintStats();
 ensureKeypad();
 nextSprint();
 }
-function endSession(){
+function endSession(elapsedOverride){
 if(routineActive){
 // During guided routine, skip to next phase
 showToast('Phase complete, moving to next...','var(--teal)');
@@ -1880,10 +1850,10 @@ running=false;isPaused=false;
 if(timerId){clearInterval(timerId);timerId=null}
 if(spTimerId){clearInterval(spTimerId);spTimerId=null}
 stopPlayback();
-if(stdNoLimit){minutes=Math.max(1,Math.ceil(stdElapsed/60));timeLeft=0;stdNoLimit=false;}
+const elapsed=Number.isFinite(elapsedOverride)?elapsedOverride:(stdNoLimit?stdElapsed:Math.max(0,minutes*60-timeLeft));
+stdNoLimit=false;
 setScreen('summary');
 const accVal=total>0?Math.round(correct/total*1000)/10:0;
-const elapsed=minutes*60-timeLeft;
 const ppmVal=elapsed>0?Math.round(total/(elapsed/60)*10)/10:0;
 $('#sumCorrect').textContent=correct;
 $('#sumTotal').textContent=total;
@@ -1907,7 +1877,7 @@ accVal>=50?['Keep going! Every session builds your mental soroban.','Practice ma
 ['Tough session. Try the complement sprint to strengthen your basics.','Every expert was once a beginner. Keep practicing daily!','Slow down and focus on visualizing each bead movement.'];
 $('#sumMessage').textContent=msgs[randInt(0,msgs.length-1)];
 const hist=loadHist();
-hist.push({date:todayISO(),mode,difficulty,minutes,accuracy:accVal,correct,total,hints:hintsUsed,ppm:ppmVal,bestStreak:bestSessionStreak});
+hist.push({date:todayISO(),mode,difficulty,elapsedSeconds:elapsed,minutes:elapsed/60,accuracy:accVal,correct,total,hints:hintsUsed,ppm:ppmVal,bestStreak:bestSessionStreak});
 saveHist(hist);
 $('#streakVal').textContent=calcStreak(hist);
 renderHistory(hist);
@@ -1952,6 +1922,7 @@ spGridEl.appendChild(b);
 }
 }
 function resetSprintStats(){
+clearTimeout(sprintAdvanceTimer);sprintAdvanceTimer=null;
 spScoreVal=0;spTotalVal=0;
 spScoreEl.textContent='0';spTotalEl.textContent='0';
 spNEl.textContent='-';spAnsEl.textContent='?';
@@ -2005,7 +1976,7 @@ b.className='btn';
 });
 }
 function checkSprint(x){
-if(!spTarget||isPaused) return;
+if(!running||!spTarget||isPaused||sprintAdvanceTimer!==null) return;
 spTotalVal++;spTotalEl.textContent=spTotalVal;
 if(x===spCurrentAns){
 spScoreVal++;spScoreEl.textContent=spScoreVal;
@@ -2014,15 +1985,19 @@ if(currentStreak>bestSessionStreak) bestSessionStreak=currentStreak;
 spAnsEl.textContent=spCurrentAns;
 spAnsEl.style.color='var(--good)';
 playFeedbackTone('good');
-setTimeout(()=>{spAnsEl.style.color='var(--gold)';nextSprint()},250);
+
 } else {
 currentStreak=0;
 spFeedbackEl.innerHTML='<span style="color:var(--bad)">'+spCurrentN+' + '+spCurrentAns+' = '+spTarget+'</span>';
 spAnsEl.textContent=spCurrentAns;
 spAnsEl.style.color='var(--bad)';
 playFeedbackTone('bad');
-setTimeout(()=>{spAnsEl.style.color='var(--gold)';nextSprint()},600);
+
 }
+sprintAdvanceTimer=setTimeout(()=>{
+sprintAdvanceTimer=null;
+if(running) nextSprint();
+},x===spCurrentAns?250:600);
 correct=spScoreVal;
 total=spTotalVal;
 updateScores();
@@ -2067,25 +2042,16 @@ if(!opts.quiz){const totalLbl=document.createElement('div');totalLbl.className='
 container.appendChild(outer);
 }
 function describeComplementTechnique(op,value,rodVal){
-const newVal=op==='+'?rodVal+value:rodVal-value;
-if(op==='+'){
-if(rodVal<5&&newVal<5&&value<=4-rodVal%5) return null;
-if(rodVal>=5&&newVal>=5&&newVal<=9&&value<=(4-(rodVal-5))) return null;
-if(rodVal<5&&newVal>=5&&newVal<=9){const comp=5-value;
-if(comp>0) return 'Add 5 (drop heaven), subtract '+(5-value)+' (friend of 5)';
-if(comp===0) return 'Drop the heaven bead (add 5)'}
-if(newVal>=10){const comp=10-value;return 'Add 10 (carry to tens), subtract '+comp+' (complement of '+value+')'}
-if(rodVal%5+value>4&&newVal<10&&newVal>=5){const comp=5-value;
-if(comp>0) return 'Drop heaven bead, pull back '+(5-value)+' earth (friend of 5: '+value+'+'+(5-value)+'=5)'}
-} else {
-if(rodVal>=5&&newVal>=5&&value<=(rodVal-5)) return null;
-if(rodVal<5&&value<=rodVal) return null;
-if(rodVal>=5&&newVal<5){const give=5-value;
-if(give>0) return 'Lift heaven bead (-5), push '+(5-value)+' earth up (friend of 5)';
-if(give===0) return 'Lift the heaven bead (-5)'}
-if(newVal<0||rodVal<value){const comp=10-value;return 'Borrow from tens (-10), add '+comp+' (complement of '+value+': 10-'+value+'='+comp+')'}
+const next=op==='+'?rodVal+value:rodVal-value;
+if(next>=10) return 'Carry 1 to the next higher rod and subtract '+(10-value)+' from this rod';
+if(next<0) return 'Borrow 1 from the next higher rod and add '+(10-value)+' to this rod';
+if(op==='+'&&rodVal<5&&next>=5&&value<=5){
+return value===5?'Engage the upper bead to add 5':'Add 5 with the upper bead and subtract '+(5-value)+' with the lower beads';
 }
-return null;
+if(op==='-'&&rodVal>=5&&next<5&&value<=5){
+return value===5?'Disengage the upper bead to subtract 5':'Subtract 5 with the upper bead and add '+(5-value)+' with the lower beads';
+}
+return '';
 }
 function describeOneRod(d){
 if(d===0) return 'heaven up, 0 earth';if(d<5) return 'heaven up, '+d+' earth';
@@ -2207,8 +2173,10 @@ $('#anzanReview').classList.add('hidden');
 $('#anzanNextBtn').classList.add('hidden');$('#anzanReplayBtn').classList.add('hidden');
 }
 function submitBeadReading(){
+if(!running||anzanPaused||$('#anzanAnswerRow').style.display!=='flex') return;
 const val=$('#anzanInput').value.trim();if(!val) return;
 const v=Number(val);if(isNaN(v)) return;
+$('#anzanAnswerRow').style.display='none';
 anzanTotalVal++;azRoundNum++;
 const ok=v===beadReadAnswer;
 if(ok){anzanCorrectVal++;azRoundCorrect++;anzanStreak++;
@@ -2366,6 +2334,7 @@ setTimeout(()=>{anzanIdx++;if(!anzanPaused) flashAnzanNumber()},200);
 },showTime);
 }
 function submitAnzan(){
+if(!running||anzanPaused||$('#anzanAnswerRow').style.display!=='flex') return;
 if(anzanAudioMode) cancelSpeech();
 const val=$('#anzanInput').value.trim();if(!val) return;
 const v=Number(val);if(isNaN(v)) return;
@@ -2483,10 +2452,11 @@ sum=item.op==='+'?sum+item.value:sum-item.value;
 const step=document.createElement('div');
 step.className='az-review-step'+(i===anzanNumbers.length-1?' current':'');
 let techHtml='';
+
 if(i>0){
-const onesAdd=item.value%10,tensAdd=Math.floor(item.value/10)%10;
-if(onesAdd>0){const t=describeComplementTechnique(item.op,onesAdd,prevSum%10);if(t) techHtml+='<br><span style="color:var(--ink3);font-size:.75rem">→ Ones: '+t+'</span>'}
-if(tensAdd>0){const t=describeComplementTechnique(item.op,tensAdd,Math.floor(prevSum/10)%10);if(t) techHtml+='<br><span style="color:var(--ink3);font-size:.75rem">→ Tens: '+t+'</span>'}
+for(const rod of getRodSteps(prevSum,item.op,item.value)){
+techHtml+='<br><span style="color:var(--ink3);font-size:.75rem">'+describeRodStep(rod)+'</span>';
+}
 }
 step.innerHTML='<span class="az-op '+(item.op==='+'?'add':'sub')+'">'+(i===0?' ':item.op)+'</span>'
 +'<span>'+item.value+'</span>'
@@ -2553,7 +2523,7 @@ else nextAnzanRound();
 function endAnzan(){
 cancelSpeech();anzanAudioMode=false;
 if(routineActive){showToast('Phase complete, moving to next...','var(--teal)');onRoutinePhaseEnd();return}
-if(anzanNoLimit){minutes=Math.max(1,Math.ceil(anzanElapsed/60));anzanTimeLeft=0}
+const elapsed=anzanNoLimit?anzanElapsed:Math.max(0,minutes*60-anzanTimeLeft);
 brStandaloneCols=null;
 anzanFreeConfig=null;
 anzanNoLimit=false;
@@ -2562,7 +2532,7 @@ if(anzanTimerId){clearInterval(anzanTimerId);anzanTimerId=null}
 if(anzanTimer){clearTimeout(anzanTimer);anzanTimer=null}
 correct=anzanCorrectVal;total=anzanTotalVal;
 timeLeft=anzanTimeLeft;bestSessionStreak=anzanBestStreak;currentStreak=anzanStreak;
-mode='anzan';endSession();
+mode='anzan';endSession(elapsed);
 }
 /* ===== MULTIPLICATION DRILL ===== */
 function getMultRange(){
@@ -2571,6 +2541,7 @@ if(multRange==='hard') return 20;
 return 9;
 }
 function nextMultProblem(){
+clearTimeout(multAdvanceTimer);multAdvanceTimer=null;
 const max=getMultRange();
 multA=randInt(2,max);
 multB=randInt(2,max);
@@ -2597,6 +2568,7 @@ $('#multFeedback').className='feedback';
 $('#multInput').focus();
 }
 function submitMult(){
+if(!running||multPaused||multAdvanceTimer!==null) return;
 const val=$('#multInput').value.trim();
 if(!val) return;
 const v=Number(val);
@@ -2621,7 +2593,7 @@ $('#multAccEl').textContent=a+'%';
 const elapsed=minutes*60-multTimeLeft;
 const ppmVal=elapsed>0?Math.round(multTotal/(elapsed/60)*10)/10:0;
 $('#multPPMEl').textContent=ppmVal;
-setTimeout(nextMultProblem,ok?350:800);
+multAdvanceTimer=setTimeout(nextMultProblem,ok?350:800);
 }
 function startMult(){
 multCorrect=0;multTotal=0;multCount=0;
@@ -2678,8 +2650,10 @@ h.mode==='guided-audioanzan'?'Listening Anzan':
 h.mode==='guided-complements10'?'Friends of 10':
 h.mode==='guided-complements5'?'Friends of 5':
 h.mode;
+const duration=Number.isFinite(h.elapsedSeconds)?fmtTime(h.elapsedSeconds):
+(Number(h.minutes)||0)+(String(h.mode).startsWith('guided-')?' min planned':' min');
 row.innerHTML='<div><div class="history-date">'+h.date+' — '+modeLabel+'</div>'+
-'<div class="history-detail">'+h.minutes+' min · '+h.correct+'/'+h.total+' · Hints: '+(h.hints||0)+(h.ppm?' · '+h.ppm+' PPM':'')+(h.bestStreak?' · Streak: '+h.bestStreak:'')+'</div></div>'+
+'<div class="history-detail">'+duration+' · '+h.correct+'/'+h.total+' · Hints: '+(h.hints||0)+(h.ppm?' · '+h.ppm+' PPM':'')+(h.bestStreak?' · Streak: '+h.bestStreak:'')+'</div></div>'+
 '<span class="history-acc" style="color:'+(h.accuracy>=80?'var(--good)':h.accuracy>=60?'var(--gold)':'var(--bad)')+'">'+h.accuracy+'%</span>';
 list.appendChild(row);
 });
@@ -3255,8 +3229,10 @@ resetSprintStats();nextSprint();
 }
 }
 function onRoutinePhaseEnd(){
-if(!routineActive) return; // guard against double-fire
+if(!routineActive||!running||routinePhaseEnding) return;
 routinePhaseEnding=true; // block stale setTimeouts
+clearInterval(routineTimer);routineTimer=null;
+const elapsedSeconds=Math.max(0,(routineTimes||getRoutineTimes())[routinePhaseIdx]-routinePhaseTime);
 running=false;isPaused=false;anzanPaused=false;
 brStandaloneCols=null; // clear any standalone bead-reading override
 if(timerId){clearInterval(timerId);timerId=null}
@@ -3274,19 +3250,19 @@ const phase=ROUTINE_PHASES[routinePhaseIdx];
 const hist=loadHist();
 if(phase.key==='warmup'){
 const accVal=total>0?Math.round(correct/total*1000)/10:0;
-hist.push({date:todayISO(),mode:'guided-warmup',difficulty,minutes:Math.ceil((routineTimes||getRoutineTimes())[0]/60),accuracy:accVal,correct,total,hints:0,ppm:0,bestStreak:bestSessionStreak});
+hist.push({date:todayISO(),mode:'guided-warmup',difficulty,elapsedSeconds,minutes:elapsedSeconds/60,accuracy:accVal,correct,total,hints:0,ppm:0,bestStreak:bestSessionStreak});
 if(guidedProfile){guidedProfile.warmupAcc=accVal;saveGuidedProfileState()}
 saveHist(hist);
 }
 if(phase.key==='beadread'){
 const accVal=anzanTotalVal>0?Math.round(anzanCorrectVal/anzanTotalVal*1000)/10:0;
-hist.push({date:todayISO(),mode:'guided-beadread',difficulty:routineDailyBeadCols+'-col',minutes:Math.ceil((routineTimes||getRoutineTimes())[routinePhaseIdx]/60),accuracy:accVal,correct:anzanCorrectVal,total:anzanTotalVal,hints:0,ppm:0,bestStreak:anzanBestStreak});
+hist.push({date:todayISO(),mode:'guided-beadread',difficulty:routineDailyBeadCols+'-col',elapsedSeconds,minutes:elapsedSeconds/60,accuracy:accVal,correct:anzanCorrectVal,total:anzanTotalVal,hints:0,ppm:0,bestStreak:anzanBestStreak});
 if(guidedProfile){guidedProfile.beadAcc=accVal;saveGuidedProfileState()}
 saveHist(hist);
 }
 if(phase.key==='anzan'){
 const accVal=anzanTotalVal>0?Math.round(anzanCorrectVal/anzanTotalVal*1000)/10:0;
-hist.push({date:todayISO(),mode:'guided-anzan',difficulty:'anzan-lv'+(azSelectedLevel+1),minutes:Math.ceil((routineTimes||getRoutineTimes())[routinePhaseIdx]/60),accuracy:accVal,correct:anzanCorrectVal,total:anzanTotalVal,hints:0,ppm:0,bestStreak:anzanBestStreak});
+hist.push({date:todayISO(),mode:'guided-anzan',difficulty:'anzan-lv'+(azSelectedLevel+1),elapsedSeconds,minutes:elapsedSeconds/60,accuracy:accVal,correct:anzanCorrectVal,total:anzanTotalVal,hints:0,ppm:0,bestStreak:anzanBestStreak});
 if(guidedProfile){
 guidedProfile.anzanAcc=accVal;
 guidedProfile.anzanAnchor=Math.max(3,Math.min(AZ_CURRICULUM.length-1,azSelectedLevel));
@@ -3299,11 +3275,11 @@ saveHist(hist);
 }
 if(phase.key==='audioanzan'){
 const accVal=anzanTotalVal>0?Math.round(anzanCorrectVal/anzanTotalVal*1000)/10:0;
-hist.push({date:todayISO(),mode:'guided-audioanzan',difficulty:'audio-lv'+(azSelectedLevel+1),minutes:Math.ceil((routineTimes||getRoutineTimes())[routinePhaseIdx]/60),accuracy:accVal,correct:anzanCorrectVal,total:anzanTotalVal,hints:0,ppm:0,bestStreak:anzanBestStreak});
+hist.push({date:todayISO(),mode:'guided-audioanzan',difficulty:'audio-lv'+(azSelectedLevel+1),elapsedSeconds,minutes:elapsedSeconds/60,accuracy:accVal,correct:anzanCorrectVal,total:anzanTotalVal,hints:0,ppm:0,bestStreak:anzanBestStreak});
 saveHist(hist);
 }
 if(phase.key==='complements10'||phase.key==='complements5'){
-hist.push({date:todayISO(),mode:'guided-'+phase.key,difficulty:phase.key==='complements10'?'sprint-10':'sprint-5',minutes:Math.ceil((routineTimes||getRoutineTimes())[routinePhaseIdx]/60),accuracy:spTotalVal>0?Math.round(spScoreVal/spTotalVal*1000)/10:0,correct:spScoreVal,total:spTotalVal,hints:0,ppm:0,bestStreak:0});
+hist.push({date:todayISO(),mode:'guided-'+phase.key,difficulty:phase.key==='complements10'?'sprint-10':'sprint-5',elapsedSeconds,minutes:elapsedSeconds/60,accuracy:spTotalVal>0?Math.round(spScoreVal/spTotalVal*1000)/10:0,correct:spScoreVal,total:spTotalVal,hints:0,ppm:0,bestStreak:0});
 saveHist(hist);
 }
 $('#streakVal').textContent=calcStreak(loadHist());
@@ -3360,9 +3336,7 @@ $('#missedReworkArea').classList.remove('hidden');
 
 /* ===== GUIDED ROUTINE EVENTS ===== */
 $('#guidedBtn').addEventListener('click',startGuidedRoutine);
-$('#routineSkipPhase').addEventListener('click',()=>{
-if(routineActive&&routinePhaseTime>0){routinePhaseTime=0;clearInterval(routineTimer);routineTimer=null;onRoutinePhaseEnd()}
-});
+$('#routineSkipPhase').addEventListener('click',onRoutinePhaseEnd);
 $('#routineEnd').addEventListener('click',()=>{
 if(confirm('End the guided routine early?')) endGuidedRoutine();
 });
