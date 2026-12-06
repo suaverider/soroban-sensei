@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Jackpond Pond Fishing</title>
+<meta name="description" content="Jackpond Pond Fishing: a free 3D fishing game you play right in your browser. Cast, hook one fish, win the fight.">
+<meta property="og:title" content="Jackpond Pond Fishing">
+<meta property="og:description" content="Free 3D fishing game. Cast, hook one fish, win the fight.">
+<meta property="og:image" content="https://suaverider.github.io/soroban-sensei/jackpond/cover.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:url" content="https://suaverider.github.io/soroban-sensei/jackpond/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23ffb44a%27/%3E%3Cpath%20d=%27M40%2012v26a10%2010%200%201%201-20-2%27%20fill=%27none%27%20stroke=%27%23402a10%27%20stroke-width=%276%27%20stroke-linecap=%27round%27/%3E%3Ccircle%20cx=%2740%27%20cy=%2712%27%20r=%274%27%20fill=%27%23402a10%27/%3E%3C/svg%3E">
 <style>
 :root{--panel:rgba(16,26,52,.74);--line:rgba(255,255,255,.24);--cream:#fff6e6;--mist:#c9d6e6;--sun:#ffb44a;--coral:#ff6f5e;--leaf:#8fd67f;--font:'Fredoka',system-ui,'Segoe UI',sans-serif}
@@ -21,6 +31,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #top>div{display:flex;gap:8px;pointer-events:auto}
 .chip{padding:7px 12px;font-size:16px;white-space:nowrap;border-radius:12px}
 .chip b{color:var(--sun)}
+#muteBtn{padding:7px 9px;display:flex;align-items:center}#muteBtn svg{width:20px;height:20px;display:block}#muteBtn.off{color:#ff9d8a}
 #msgs{position:absolute;left:50%;top:calc(82px + var(--st));transform:translateX(-50%);width:min(94vw,470px);display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none!important;z-index:6}
 #msgs>*{pointer-events:none}
 .hud.sheet #hint,.hud.sheet #arrow{display:none!important}
@@ -161,7 +172,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="hud pre" id="hud">
   <canvas id="dropCv"></canvas>
   <div id="top">
-    <div><div class="chip glass">$<b id="money">0</b></div><div class="chip glass" id="coolChip">Cooler <b id="cool">0/3</b></div></div>
+    <div><div class="chip glass">$<b id="money">0</b></div><div class="chip glass" id="coolChip">Cooler <b id="cool">0/3</b></div><button class="chip glass" id="muteBtn" type="button" aria-label="Sound on or off" title="Sound on/off (M)"></button></div>
     <div><button class="chip glass" id="shopBtn">Shop</button><button class="chip glass" id="bookBtn">Book <b id="jcount">0/9</b></button><button class="chip glass" id="menuBtn">Menu</button></div>
   </div>
   <div id="xp" class="glass"><b id="xplv">Level 1</b><span class="xpbar"><i id="xpfill"></i></span><span id="xptxt">0 / 25 XP</span><em id="xpgain"></em></div>
@@ -180,6 +191,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div id="fade"></div>
   <div id="veil" hidden><div id="sheet" class="glass" role="dialog" aria-modal="true"></div></div>
 </div>
+<script>window.JP_SHOP={"url": "https://payhip.com/b/DS38T", "price": "$2.99", "kh": 3046832819};</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 <script type="module">
 import * as THREE from './three.module.min.js';
 
@@ -626,6 +639,8 @@ try{const s=JSON.parse(localStorage.getItem('jackpond3d-v2')||'null');if(s&&type
   save.maps=[true,!!(save.maps&&save.maps[1]),!!(save.maps&&save.maps[2])];save.map=num(save.map,0,MAPS.length-1,0);if(!save.maps[save.map])save.map=0;
   if(save.tut>0&&save.tut<99&&save.map!==0)save.tut=99;save.music=save.music!==false;save.sound=save.sound!==false;soundOn=save.sound;})();
 const persist=()=>{if(window.__started)save.seenAt=Date.now();try{localStorage.setItem('jackpond3d-v2',JSON.stringify(save));}catch(e){}};
+function paintMute(){const b=document.getElementById('muteBtn');if(!b)return;b.classList.toggle('off',!soundOn);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>'+(soundOn?'<path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>')+'</svg>';b.setAttribute('aria-pressed',soundOn?'false':'true');}
+function setSound(on){soundOn=!!on;save.sound=soundOn;persist();if(master)master.gain.value=soundOn?1:0;paintMute();}
 const SHOP=(window.JP_SHOP&&typeof window.JP_SHOP.url==='string')?window.JP_SHOP:null;
 const kHash=t=>{let x=2166136261;for(const c of String(t).toUpperCase().replace(/[^A-Z0-9]/g,''))x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x;};
 save.full=save.full===true;
@@ -682,7 +697,7 @@ const input={jx:0,jy:0,keys:{},act:false};
   const clearInput=()=>{input.keys={};end();up();};window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput();});
   a.addEventListener('pointerdown',down);a.addEventListener('pointerup',up);a.addEventListener('pointercancel',up);
   const WASDC={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d'};
-  window.addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();input.keys[k]=true;{const wk=WASDC[e.code];if(wk)input.keys[wk]=true;}if(k.startsWith('arrow')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'))e.preventDefault();if(k==='h')honk();
+  window.addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();input.keys[k]=true;{const wk=WASDC[e.code];if(wk)input.keys[wk]=true;}if(k.startsWith('arrow')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'))e.preventDefault();if(k==='h')honk();if(k==='m'&&!(document.activeElement&&document.activeElement.tagName==='INPUT')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)setSound(!soundOn);
     if(k===' '){e.preventDefault();unlockAudio();if(!$('veil').hidden)return;if(!$('card').hidden)$('cok').click();else if(!input.act&&$('veil').hidden&&G.state!=='title'){input.act=true;a.classList.add('down');actDown();}}});
   window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();input.keys[k]=false;{const wk=WASDC[e.code];if(wk)input.keys[wk]=false;}if(k===' ')up();});
   document.addEventListener('click',unlockAudio,true);document.addEventListener('pointerdown',unlockAudio,true);document.addEventListener('touchend',unlockAudio,true);
@@ -860,7 +875,7 @@ function menu(){openSheet(s=>{if(G.rush)s.append(h('button',{class:'btn alt',id:
   if(SHOP)s.append(h('div',{class:'row'},h('div',null,h('div',{class:'nm',text:'The full game'}),h('div',{class:'ds',text:save.full?'Unlocked. Thank you for buying it!':'Two more lakes, more fish, no ads.'})),save.full?h('div',{class:'rt',text:'\u2713'}):h('button',{class:'buy',text:'SEE',onclick:fullSheet})));
   if(G.derby)s.append(h('button',{class:'btn alt',text:'QUIT THE DERBY',onclick:()=>{G.derby=null;$('derbyChip').hidden=true;closeSheet();}}));
   s.append(h('p',{id:'speedLine',text:'Running at '+Math.round(fpsNow)+' frames a second, sharpness '+pixelRatio.toFixed(2)+'.'}));
-  s.append(h('button',{class:'btn alt',text:'HOW TO PLAY',onclick:help}),h('button',{class:'btn alt',text:'THE STORY',onclick:storyRead}),h('button',{class:'btn alt',id:'soundBtn',text:soundOn?'SOUND: ON':'SOUND: OFF',onclick:()=>{soundOn=!soundOn;save.sound=soundOn;persist();if(master)master.gain.value=soundOn?1:0;menu();}}),h('button',{class:'btn alt',id:'musicBtn',text:save.music?'MUSIC: ON':'MUSIC: OFF',onclick:()=>{save.music=!save.music;persist();menu();}}),backBtn());});}
+  s.append(h('button',{class:'btn alt',text:'HOW TO PLAY',onclick:help}),h('button',{class:'btn alt',text:'THE STORY',onclick:storyRead}),h('button',{class:'btn alt',id:'soundBtn',text:soundOn?'SOUND: ON':'SOUND: OFF',onclick:()=>{setSound(!soundOn);menu();}}),h('button',{class:'btn alt',id:'musicBtn',text:save.music?'MUSIC: ON':'MUSIC: OFF',onclick:()=>{save.music=!save.music;persist();menu();}}),backBtn());});}
 function help(){openSheet(s=>{s.append(h('h2',{text:'How to play'}));if(FINE)s.append(h('p',null,h('b',{text:'\u2022 '}),'On a computer: drive with W A S D or the arrow keys. Space is CAST and REEL. Move the mouse to steer the bait.'));
   for(const t of ['Tap CAST. Your bait sinks straight down under the boat.','When it stops, drag left and right. The first fish you touch takes the bait.','Then the fight: hold REEL to pull the fish in. Let go when the bar turns red, or the line snaps.','Pick the fish you want. Big and Golden ones pay far more. Old boots and jellyfish waste the cast.','Keep your bait away from Tiny the shark. In a long fight he may come for your fish: reel fast or HONK.','SHOP is at the top of the screen. A longer line reaches bigger fish. A better rod and reel win bigger fights.','The water is shallow by the bank and deep in the middle. Birds circle where there are more fish.','The oldest fish in each lake sits on the very bottom, off to one side. Touch him if you dare.'])s.append(h('p',null,h('b',{text:'\u2022 '}),t));
   s.append(backBtn('GO FISHING'));});}
@@ -1263,6 +1278,7 @@ window.addEventListener('keyup',e=>{if(e.code==='ArrowLeft'||e.code==='KeyA'||e.
 const lakeDone=()=>save.line<LINE_MAX&&lineLen()>=FLOOR[save.map];
 function upRefresh(){const b=$('shopBtn');if(!b)return;const lc=(save.line>=LINE_MAX||lakeDone())?null:lineCost(),gear=['rod','reel'].some(id=>{const u=UPG.find(q=>q.id===id),pr=u&&u.price[save.upg[id]];return pr!=null&&save.money>=pr;});b.classList.toggle('can',(lc!=null&&save.money>=lc)||gear);}
 $('shopBtn').addEventListener('click',()=>{if(G.state==='drive'&&$('veil').hidden&&!G.rush)dockSheet(null);});
+$('muteBtn').addEventListener('click',()=>setSound(!soundOn));paintMute();
 function buyLine(){if(save.line>=LINE_MAX)return false;if(lakeDone()){toast('Your line already reaches the bottom of this lake. The dock has a deeper one.');return false;}const c=lineCost();if(save.money<c){toast('A longer line costs $'+c+'. You have $'+save.money+'.');return false;}save.money-=c;save.line++;sfx.coin();buzz(30);if(save.tut===2)save.tut=3;persist();refreshTop();
   const nx=MAPS[save.map].swim.find(f=>f.dmin<=lineLen()&&f.dmin>lineLen(save.line-1));toast('Your line is now '+lineLen()+' m.'+(nx?' A new kind of fish lives down there!':''));G.actMode='';return true;}
 function buyHook(){const c=hookCost();if(c==null)return false;if(save.money<c){toast('A bigger hook costs $'+c+'. You have $'+save.money+'.');return false;}save.money-=c;save.hook++;sfx.coin();buzz(30);persist();refreshTop();toast('Your hook now holds '+hookMax()+' fish.');return true;}
