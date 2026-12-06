@@ -14,6 +14,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23ffb44a%27/%3E%3Cpath%20d=%27M40%2012v26a10%2010%200%201%201-20-2%27%20fill=%27none%27%20stroke=%27%23402a10%27%20stroke-width=%276%27%20stroke-linecap=%27round%27/%3E%3Ccircle%20cx=%2740%27%20cy=%2712%27%20r=%274%27%20fill=%27%23402a10%27/%3E%3C/svg%3E">
 <style>
 :root{--panel:rgba(16,26,52,.74);--line:rgba(255,255,255,.24);--cream:#fff6e6;--mist:#c9d6e6;--sun:#ffb44a;--coral:#ff6f5e;--leaf:#8fd67f;--font:'Fredoka',system-ui,'Segoe UI',sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -40,6 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #act{position:absolute;right:calc(18px + var(--sr));bottom:calc(26px + var(--sb));width:122px;height:122px;border-radius:50%;border:0;background:var(--sun);color:#3a2106;font-size:21px;font-weight:700;letter-spacing:.02em;box-shadow:0 6px 0 #a8651a,0 10px 22px rgba(0,0,0,.35);touch-action:none;line-height:1.05}
 #act small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px}
 #act.down{transform:translateY(4px);box-shadow:0 2px 0 #a8651a}
+#act.nudge{box-shadow:0 6px 0 #a8651a,0 0 0 8px rgba(255,180,74,.5);animation:nudge .6s infinite alternate}@keyframes nudge{to{box-shadow:0 6px 0 #a8651a,0 0 0 18px rgba(255,180,74,.08)}}
 #act.alert{background:var(--coral);color:#fff;box-shadow:0 6px 0 #a3382c,0 0 0 8px rgba(255,111,94,.35);animation:pulse .28s infinite alternate}
 @keyframes pulse{to{transform:scale(1.08)}}
 
@@ -691,9 +693,10 @@ const input={jx:0,jy:0,keys:{},act:false};
   const up=()=>{if(input.act){input.act=false;a.classList.remove('down');actUp();}};
   const clearInput=()=>{input.keys={};end();up();};window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput();});
   a.addEventListener('pointerdown',down);a.addEventListener('pointerup',up);a.addEventListener('pointercancel',up);
-  window.addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();input.keys[k]=true;if(k==='h')honk();
+  const WASDC={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d'};
+  window.addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();input.keys[k]=true;{const wk=WASDC[e.code];if(wk)input.keys[wk]=true;}if(k.startsWith('arrow')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'))e.preventDefault();if(k==='h')honk();
     if(k===' '){e.preventDefault();unlockAudio();if(!$('veil').hidden)return;if(!$('card').hidden)$('cok').click();else if(!input.act&&$('veil').hidden&&G.state!=='title'){input.act=true;a.classList.add('down');actDown();}}});
-  window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();input.keys[k]=false;if(k===' ')up();});
+  window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();input.keys[k]=false;{const wk=WASDC[e.code];if(wk)input.keys[wk]=false;}if(k===' ')up();});
   document.addEventListener('click',unlockAudio,true);document.addEventListener('pointerdown',unlockAudio,true);document.addEventListener('touchend',unlockAudio,true);
   document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());
   document.addEventListener('visibilitychange',()=>{try{if(AC){if(document.hidden)AC.suspend();else AC.resume();}}catch(e){}});
@@ -869,13 +872,14 @@ function menu(){openSheet(s=>{if(G.rush)s.append(h('button',{class:'btn alt',id:
   if(SHOP)s.append(h('div',{class:'row'},h('div',null,h('div',{class:'nm',text:'The full game'}),h('div',{class:'ds',text:save.full?'Unlocked. Thank you for buying it!':'Two more lakes, more fish, no ads.'})),save.full?h('div',{class:'rt',text:'\u2713'}):h('button',{class:'buy',text:'SEE',onclick:fullSheet})));
   if(G.derby)s.append(h('button',{class:'btn alt',text:'QUIT THE DERBY',onclick:()=>{G.derby=null;$('derbyChip').hidden=true;closeSheet();}}));
   s.append(h('p',{id:'speedLine',text:'Running at '+Math.round(fpsNow)+' frames a second, sharpness '+pixelRatio.toFixed(2)+'.'}));
-  s.append(h('button',{class:'btn alt',text:'HOW TO PLAY',onclick:help}),h('button',{class:'btn alt',id:'soundBtn',text:soundOn?'SOUND: ON':'SOUND: OFF',onclick:()=>{soundOn=!soundOn;save.sound=soundOn;persist();if(master)master.gain.value=soundOn?1:0;menu();}}),h('button',{class:'btn alt',id:'musicBtn',text:save.music?'MUSIC: ON':'MUSIC: OFF',onclick:()=>{save.music=!save.music;persist();menu();}}),backBtn());});}
+  s.append(h('button',{class:'btn alt',text:'HOW TO PLAY',onclick:help}),h('button',{class:'btn alt',text:'THE STORY',onclick:storyRead}),h('button',{class:'btn alt',id:'soundBtn',text:soundOn?'SOUND: ON':'SOUND: OFF',onclick:()=>{soundOn=!soundOn;save.sound=soundOn;persist();if(master)master.gain.value=soundOn?1:0;menu();}}),h('button',{class:'btn alt',id:'musicBtn',text:save.music?'MUSIC: ON':'MUSIC: OFF',onclick:()=>{save.music=!save.music;persist();menu();}}),backBtn());});}
 function help(){openSheet(s=>{s.append(h('h2',{text:'How to play'}));if(FINE)s.append(h('p',null,h('b',{text:'\u2022 '}),'On a computer: drive with W A S D or the arrow keys. Space is CAST and REEL. Move the mouse to steer the bait.'));
   for(const t of ['Tap CAST. Your bait sinks straight down under the boat.','When it stops, drag left and right. The first fish you touch takes the bait.','Then the fight: hold REEL to pull the fish in. Let go when the bar turns red, or the line snaps.','Pick the fish you want. Big and Golden ones pay far more. Old boots and jellyfish waste the cast.','Keep your bait away from Tiny the shark. In a long fight he may come for your fish: reel fast or HONK.','SHOP is at the top of the screen. A longer line reaches bigger fish. A better rod and reel win bigger fights.','The water is shallow by the bank and deep in the middle. Birds circle where there are more fish.','The oldest fish in each lake sits on the very bottom, off to one side. Touch him if you dare.'])s.append(h('p',null,h('b',{text:'\u2022 '}),t));
   s.append(backBtn('GO FISHING'));});}
 function story(){openSheet(s=>{s.append(h('h2',{text:'Grandpa’s pond'}),h('p',null,'Grandpa left you three things: his old boat, his dog ',h('b',{text:'Biscuit'}),', and a fish book with nine empty pages.'),
   h('p',null,'Fill the book. And if you can, land ',h('b',{text:'Old Mossback'}),', the one fish he never could.'),
   h('button',{class:'btn',id:'closeSheet',text:'LET’S GO',onclick:()=>{save.tut=1;save.homeSeen=true;save.v16=true;save.v17=true;persist();closeSheet();setState('drive');}}));});}
+function storyRead(){openSheet(s=>{s.append(h('h2',{text:'Grandpa’s pond'}),h('p',null,'Grandpa left you three things: his old boat, his dog ',h('b',{text:'Biscuit'}),', and a fish book with nine empty pages.'),h('p',null,'Fill the book. And if you can, land ',h('b',{text:'Old Mossback'}),', the one fish he never could.'),backBtn('GO FISHING'));});}
 function winSheet(){openSheet(s=>{s.append(h('h2',{text:W.win[0]}),h('p',{text:W.win[1]}),h('p',{text:save.maps.every(Boolean)?'More water is coming.':'There is more water out there. Check the dock.'}),backBtn('KEEP FISHING'));});}
 $('bookBtn').addEventListener('click',book);$('menuBtn').addEventListener('click',menu);$('chalBtn').addEventListener('click',()=>tripMap());$('dockBtn').addEventListener('click',dock);
 function fishOfDay(){const pool=FISH.filter(f=>f.rar>=0&&f.rar<=2),d=new Date();return pool[(d.getFullYear()*372+d.getMonth()*31+d.getDate()+MAPS.indexOf(W)*7)%pool.length].id;}
@@ -884,7 +888,7 @@ function dailyGift(){if(save.tut<99)return false;const k=dayKey(new Date());if(s
   save.streak=save.day===dayKey(new Date(Date.now()-864e5))?Math.min(7,(save.streak||0)+1):1;save.day=k;const gift=[10,15,20,30,40,50,75][save.streak-1]*[1,3,8][save.maps[2]?2:(save.maps[1]?1:0)];save.money+=gift;persist();refreshTop();sfx.coin();
   openSheet(s=>{s.append(h('h2',{text:'Welcome back!'}),h('p',null,'Day ',h('b',{text:String(save.streak)}),' in a row. Biscuit dug up ',h('b',{text:'$'+gift}),' for you.'),h('p',null,'Fish of the day: ',h('b',{text:ALLFISH.find(f=>f.id===fishOfDay()).name}),' pays double today.'),
     h('p',{text:save.streak<7?'Come back tomorrow and Biscuit finds a little more.':'That is the biggest daily find there is. Nice streak.'}),h('button',{class:'btn',id:'closeSheet',text:'LET\u2019S GO',onclick:()=>{if(!newOnce())closeSheet();}}));});return true;}
-function startGame(){unlockAudio();$('hud').classList.remove('pre');if(save.tut===0){window.__started=true;story();}else{const aw=awayGift();window.__started=true;if(!aw&&!dailyGift()&&!newOnce())setState('drive');}}
+function startGame(){unlockAudio();$('hud').classList.remove('pre');if(save.tut===0){window.__started=true;save.tut=1;save.homeSeen=true;save.v16=true;save.v17=true;persist();setState('drive');idleHint();}else{const aw=awayGift();window.__started=true;if(!aw&&!dailyGift()&&!newOnce())setState('drive');}}
 function newOnce(){if(save.tut>=99&&!save.v17){save.v17=true;save.v16=true;save.homeSeen=true;persist();whatsNew();return true;}return false;}
 $('playBtn').addEventListener('click',startGame);
 
@@ -892,6 +896,7 @@ $('playBtn').addEventListener('click',startGame);
 const marker=new THREE.Group();{const r=new THREE.Mesh(ringGeo,FXM(0xffd27a,0.9));r.scale.setScalar(3.2);marker.add(r);
   const b=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,16,12,1,true),FXM(0xffd27a,0.22));b.position.y=8;marker.add(b);marker.position.set(TUT.x,0.1,TUT.z);marker.visible=false;scene.add(marker);}
 function updateGuide(){
+  $('act').classList.toggle('nudge',save.tut===1&&G.state==='drive'&&$('veil').hidden);
   marker.visible=false;if(marker.visible){marker.children[0].scale.setScalar(3+Math.sin(time*3)*0.5);marker.position.y=wave(TUT.x,TUT.z,time)+0.08;
     if(G.state==='drive'&&Math.hypot(boat.x-TUT.x,boat.z-TUT.z)<7){save.tut=2;persist();sfx.coin();idleHint();}}
   const inTrip=!!(G.trip||G.rush),full=!inTrip&&save.cooler.length>=cap(),near=!inTrip&&Math.hypot(boat.x-DOCK.x,boat.z-DOCK.z)<12&&(save.tut>=4||save.cooler.length>0);let tgt=DOCK,label='Dock ';
@@ -968,10 +973,10 @@ function updateGame(dt){
     if(F.surge>0){F.surge-=dt;if(F.surge<=0)hint(F.feint?'A fake! Keep reeling!':'Now reel!',true);}
     else{F.next-=dt;if(F.next<=0){F.feint=Math.random()<P.feint;F.surge=F.feint?0.25:rand(P.dur[0],P.dur[1])*(0.55+0.45*F.stam);F.next=rand(P.gap[0],P.gap[1]);hint('It is running! Let go!',true);sfx.splash();splash(F.fx,F.fz,9,1);G.shake=0.2;buzz(30);if(!F.feint){F.jump=0.75;F.mesh.visible=true;}}}
     const surging=F.surge>0,pull=F.s*(surging?P.run:P.calm)*(0.3+0.7*F.stam);
-    if(reel){F.dist+=surging?pull*P.out*0.5*dt:-R*(1-0.25*F.tension)*dt;F.tension+=(0.22+pull*0.7)/lineK*dt;F.click-=dt;if(F.click<=0){F.click=0.085-0.045*F.tension;tone(1100+1300*F.tension+rand(120),0.025,'square',0.03);}}
+    if(reel){F.dist+=surging?pull*P.out*0.5*dt:-R*(1-0.25*F.tension)*dt;F.tension+=(0.22+pull*0.7)/lineK*dt*(save.tut<99?0.55:1);F.click-=dt;if(F.click<=0){F.click=0.085-0.045*F.tension;tone(1100+1300*F.tension+rand(120),0.025,'square',0.03);}}
     else{F.tension-=0.9*dt;F.dist+=pull*(surging?P.out:P.drift)*dt;if(surging){F.click-=dt;if(F.click<=0){F.click=0.05;tone(700+rand(200),0.04,'sawtooth',0.018);}}}
     $('danger').style.opacity=clamp((F.tension-0.78)/0.22,0,1);if(F.tension>0.92&&(F.bz=(F.bz||0)-dt)<=0){F.bz=0.25;buzz(15);}
-    F.tension=clamp(F.tension,0,1.1);F.stam=Math.max(0,F.stam-dt*P.stam*(0.035+(reel?0.03:0)+(surging?0.05:0))/Math.pow(Math.max(0.6,F.s),2));
+    F.tension=clamp(F.tension,0,save.tut<99?0.97:1.1);if(save.tut<99&&F.tension>0.9&&!F.warned){F.warned=1;hint('The bar is red. Let go for a second!',true,2.5);}F.stam=Math.max(0,F.stam-dt*P.stam*(0.035+(reel?0.03:0)+(surging?0.05:0))/Math.pow(Math.max(0.6,F.s),2));
     F.ang+=Math.sin(G.t*1.4+F.ph)*dt*(surging?1.1:0.45);if(F.tension>=1)F.snap+=dt;else F.snap=Math.max(0,F.snap-dt*2);
     {const at=(an,d)=>[boat.x+Math.sin(an)*d,boat.z+Math.cos(an)*d];let q=at(F.ang,F.dist);
       if(shoreDist(q[0],q[1])<1.4){   // a hooked fish cannot swim onto the bank: it slides along the shore instead
@@ -983,7 +988,7 @@ function updateGame(dt){
     if(Math.random()<dt*(surging?9:3))splash(F.fx+rand(-0.4,0.4),F.fz+rand(-0.4,0.4),2,0.6);
     _v2.set(F.fx,wave(F.fx,F.fz,time)-0.05,F.fz);aimRod(_v2,-0.35-F.tension*0.35+Math.sin(time*30)*0.03*F.tension);setLine(_v2,0.05);bobber.visible=F.jump<=0;bobber.position.copy(_v2);bobber.position.y+=0.1;bobber.rotation.z=Math.sin(time*18)*0.5;
     const left=F.max-F.dist;meter(true,left<3?'Almost out of line!':(surging?'It is running! Let go!':'Line tension: stay out of the red'),F.tension,F.tension>0.86,1-(F.dist-2.4)/(F.max-2.4),'line left '+Math.max(0,Math.round(left))+' m');
-    if(F.snap>0.3)loseFish('snap');else if(F.dist>F.max)loseFish('ran');else if(F.dist<=2.4)landFish();}
+    if(F.snap>(save.tut<99?0.9:0.3))loseFish('snap');else if(F.dist>F.max)loseFish('ran');else if(F.dist<=2.4)landFish();}
   if(G.state==='catch'){const c=G.catchv,t=Math.min(1,G.t/0.9);
     boat.rodYaw.rotation.y=lerp(boat.rodYaw.rotation.y,0,0.15);boat.rodPitch.rotation.x=lerp(boat.rodPitch.rotation.x,-1.0,0.15);
     boat.tip.getWorldPosition(_v);const hx=_v.x,hy=_v.y-0.4-c.hang,hz=_v.z,m=c.mesh;
@@ -1188,7 +1193,7 @@ function dropFrame(dt){const D=DR;if(!D)return;if(!$('veil').hidden)dt=0;D.t+=dt
   for(const s of D.sharks){s.x+=s.v*dt*spd;if(!s.gone&&(s.x>1.3||s.x<-0.3))s.v*=-1;}
   for(const j of D.jelly){j.x+=j.v*dt;if(j.x<0.1||j.x>0.9)j.v*=-1;}
   if(D.ph!=='sink'){const hx=D.x*VW;
-    for(const f of D.items){if(f.on||Math.abs(f.row-D.d)>0.36)continue;const o=(f.legend||f.bonus)?null:sprite(f.sp,f.vr==='gold'),half=f.legend?64:(f.bonus?28:o.half*(f.vr==='big'?1.4:1)*0.72+12);if(Math.abs(f.x*VW-hx)>half)continue;
+    for(const f of D.items){if(f.on||Math.abs(f.row-D.d)>0.36)continue;const o=(f.legend||f.bonus)?null:sprite(f.sp,f.vr==='gold'),half=f.legend?64:(f.bonus?28:o.half*(f.vr==='big'?1.4:1)*0.72+12+(D.lesson?30:0));if(Math.abs(f.x*VW-hx)>half)continue;
       if(f.bonus){f.on=true;buzz(40);sfx.coin();if(f.bonus==='horn'){save.horn++;dropSay('An air horn! One more honk.',2);}else if(f.bonus==='lucky'){save.lucky+=2;dropSay('A lucky lure! Your next 2 casts are lucky.',2.4);}else{const c=Math.max(2,Math.round(dropPar()*rand(0.5,1.2)));save.money+=c;refreshTop();D.pops.push({x:hx,row:D.d,t:0,txt:'+$'+c,gold:true});}continue;}
       if(f.legend){const sp=f.sp;sfx.bite();buzz(140);dropOut('');bossFight(sp);return;}
       if(f.junk){sfx.uhoh();save.money+=1;dropOut(f.sp.name+'. Worth $1. Steer around the junk.');return;}
