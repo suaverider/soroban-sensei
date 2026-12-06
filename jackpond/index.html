@@ -31,6 +31,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #top>div{display:flex;gap:8px;pointer-events:auto}
 .chip{padding:7px 12px;font-size:16px;white-space:nowrap;border-radius:12px}
 .chip b{color:var(--sun)}
+#muteBtn{padding:7px 9px;display:flex;align-items:center}#muteBtn svg{width:20px;height:20px;display:block}#muteBtn.off{color:#ff9d8a}
 #msgs{position:absolute;left:50%;top:calc(82px + var(--st));transform:translateX(-50%);width:min(94vw,470px);display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none!important;z-index:6}
 #msgs>*{pointer-events:none}
 .hud.sheet #hint,.hud.sheet #arrow{display:none!important}
@@ -171,7 +172,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="hud pre" id="hud">
   <canvas id="dropCv"></canvas>
   <div id="top">
-    <div><div class="chip glass">$<b id="money">0</b></div><div class="chip glass" id="coolChip">Cooler <b id="cool">0/3</b></div></div>
+    <div><div class="chip glass">$<b id="money">0</b></div><div class="chip glass" id="coolChip">Cooler <b id="cool">0/3</b></div><button class="chip glass" id="muteBtn" type="button" aria-label="Sound on or off" title="Sound on/off (M)"></button></div>
     <div><button class="chip glass" id="shopBtn">Shop</button><button class="chip glass" id="bookBtn">Book <b id="jcount">0/9</b></button><button class="chip glass" id="menuBtn">Menu</button></div>
   </div>
   <div id="xp" class="glass"><b id="xplv">Level 1</b><span class="xpbar"><i id="xpfill"></i></span><span id="xptxt">0 / 25 XP</span><em id="xpgain"></em></div>
@@ -638,6 +639,8 @@ try{const s=JSON.parse(localStorage.getItem('jackpond3d-v2')||'null');if(s&&type
   save.maps=[true,!!(save.maps&&save.maps[1]),!!(save.maps&&save.maps[2])];save.map=num(save.map,0,MAPS.length-1,0);if(!save.maps[save.map])save.map=0;
   if(save.tut>0&&save.tut<99&&save.map!==0)save.tut=99;save.music=save.music!==false;save.sound=save.sound!==false;soundOn=save.sound;})();
 const persist=()=>{if(window.__started)save.seenAt=Date.now();try{localStorage.setItem('jackpond3d-v2',JSON.stringify(save));}catch(e){}};
+function paintMute(){const b=document.getElementById('muteBtn');if(!b)return;b.classList.toggle('off',!soundOn);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>'+(soundOn?'<path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>')+'</svg>';b.setAttribute('aria-pressed',soundOn?'false':'true');}
+function setSound(on){soundOn=!!on;save.sound=soundOn;persist();if(master)master.gain.value=soundOn?1:0;paintMute();}
 const SHOP=(window.JP_SHOP&&typeof window.JP_SHOP.url==='string')?window.JP_SHOP:null;
 const kHash=t=>{let x=2166136261;for(const c of String(t).toUpperCase().replace(/[^A-Z0-9]/g,''))x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x;};
 save.full=save.full===true;
@@ -694,7 +697,7 @@ const input={jx:0,jy:0,keys:{},act:false};
   const clearInput=()=>{input.keys={};end();up();};window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput();});
   a.addEventListener('pointerdown',down);a.addEventListener('pointerup',up);a.addEventListener('pointercancel',up);
   const WASDC={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d'};
-  window.addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();input.keys[k]=true;{const wk=WASDC[e.code];if(wk)input.keys[wk]=true;}if(k.startsWith('arrow')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'))e.preventDefault();if(k==='h')honk();
+  window.addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();input.keys[k]=true;{const wk=WASDC[e.code];if(wk)input.keys[wk]=true;}if(k.startsWith('arrow')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'))e.preventDefault();if(k==='h')honk();if(k==='m'&&!(document.activeElement&&document.activeElement.tagName==='INPUT')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)setSound(!soundOn);
     if(k===' '){e.preventDefault();unlockAudio();if(!$('veil').hidden)return;if(!$('card').hidden)$('cok').click();else if(!input.act&&$('veil').hidden&&G.state!=='title'){input.act=true;a.classList.add('down');actDown();}}});
   window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();input.keys[k]=false;{const wk=WASDC[e.code];if(wk)input.keys[wk]=false;}if(k===' ')up();});
   document.addEventListener('click',unlockAudio,true);document.addEventListener('pointerdown',unlockAudio,true);document.addEventListener('touchend',unlockAudio,true);
@@ -872,7 +875,7 @@ function menu(){openSheet(s=>{if(G.rush)s.append(h('button',{class:'btn alt',id:
   if(SHOP)s.append(h('div',{class:'row'},h('div',null,h('div',{class:'nm',text:'The full game'}),h('div',{class:'ds',text:save.full?'Unlocked. Thank you for buying it!':'Two more lakes, more fish, no ads.'})),save.full?h('div',{class:'rt',text:'\u2713'}):h('button',{class:'buy',text:'SEE',onclick:fullSheet})));
   if(G.derby)s.append(h('button',{class:'btn alt',text:'QUIT THE DERBY',onclick:()=>{G.derby=null;$('derbyChip').hidden=true;closeSheet();}}));
   s.append(h('p',{id:'speedLine',text:'Running at '+Math.round(fpsNow)+' frames a second, sharpness '+pixelRatio.toFixed(2)+'.'}));
-  s.append(h('button',{class:'btn alt',text:'HOW TO PLAY',onclick:help}),h('button',{class:'btn alt',text:'THE STORY',onclick:storyRead}),h('button',{class:'btn alt',id:'soundBtn',text:soundOn?'SOUND: ON':'SOUND: OFF',onclick:()=>{soundOn=!soundOn;save.sound=soundOn;persist();if(master)master.gain.value=soundOn?1:0;menu();}}),h('button',{class:'btn alt',id:'musicBtn',text:save.music?'MUSIC: ON':'MUSIC: OFF',onclick:()=>{save.music=!save.music;persist();menu();}}),backBtn());});}
+  s.append(h('button',{class:'btn alt',text:'HOW TO PLAY',onclick:help}),h('button',{class:'btn alt',text:'THE STORY',onclick:storyRead}),h('button',{class:'btn alt',id:'soundBtn',text:soundOn?'SOUND: ON':'SOUND: OFF',onclick:()=>{setSound(!soundOn);menu();}}),h('button',{class:'btn alt',id:'musicBtn',text:save.music?'MUSIC: ON':'MUSIC: OFF',onclick:()=>{save.music=!save.music;persist();menu();}}),backBtn());});}
 function help(){openSheet(s=>{s.append(h('h2',{text:'How to play'}));if(FINE)s.append(h('p',null,h('b',{text:'\u2022 '}),'On a computer: drive with W A S D or the arrow keys. Space is CAST and REEL. Move the mouse to steer the bait.'));
   for(const t of ['Tap CAST. Your bait sinks straight down under the boat.','When it stops, drag left and right. The first fish you touch takes the bait.','Then the fight: hold REEL to pull the fish in. Let go when the bar turns red, or the line snaps.','Pick the fish you want. Big and Golden ones pay far more. Old boots and jellyfish waste the cast.','Keep your bait away from Tiny the shark. In a long fight he may come for your fish: reel fast or HONK.','SHOP is at the top of the screen. A longer line reaches bigger fish. A better rod and reel win bigger fights.','The water is shallow by the bank and deep in the middle. Birds circle where there are more fish.','The oldest fish in each lake sits on the very bottom, off to one side. Touch him if you dare.'])s.append(h('p',null,h('b',{text:'\u2022 '}),t));
   s.append(backBtn('GO FISHING'));});}
@@ -1275,6 +1278,7 @@ window.addEventListener('keyup',e=>{if(e.code==='ArrowLeft'||e.code==='KeyA'||e.
 const lakeDone=()=>save.line<LINE_MAX&&lineLen()>=FLOOR[save.map];
 function upRefresh(){const b=$('shopBtn');if(!b)return;const lc=(save.line>=LINE_MAX||lakeDone())?null:lineCost(),gear=['rod','reel'].some(id=>{const u=UPG.find(q=>q.id===id),pr=u&&u.price[save.upg[id]];return pr!=null&&save.money>=pr;});b.classList.toggle('can',(lc!=null&&save.money>=lc)||gear);}
 $('shopBtn').addEventListener('click',()=>{if(G.state==='drive'&&$('veil').hidden&&!G.rush)dockSheet(null);});
+$('muteBtn').addEventListener('click',()=>setSound(!soundOn));paintMute();
 function buyLine(){if(save.line>=LINE_MAX)return false;if(lakeDone()){toast('Your line already reaches the bottom of this lake. The dock has a deeper one.');return false;}const c=lineCost();if(save.money<c){toast('A longer line costs $'+c+'. You have $'+save.money+'.');return false;}save.money-=c;save.line++;sfx.coin();buzz(30);if(save.tut===2)save.tut=3;persist();refreshTop();
   const nx=MAPS[save.map].swim.find(f=>f.dmin<=lineLen()&&f.dmin>lineLen(save.line-1));toast('Your line is now '+lineLen()+' m.'+(nx?' A new kind of fish lives down there!':''));G.actMode='';return true;}
 function buyHook(){const c=hookCost();if(c==null)return false;if(save.money<c){toast('A bigger hook costs $'+c+'. You have $'+save.money+'.');return false;}save.money-=c;save.hook++;sfx.coin();buzz(30);persist();refreshTop();toast('Your hook now holds '+hookMax()+' fish.');return true;}
