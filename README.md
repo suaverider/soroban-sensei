@@ -4,6 +4,10 @@ Practice reading a Japanese abacus and doing mental arithmetic on your phone or 
 
 **[Start practicing](https://suaverider.github.io/soroban-sensei/)**
 
+## Learn to read the rods
+
+[Is it 27 or 72?](https://suaverider.github.io/soroban-sensei/read-a-soroban.html) Try five illustrated place-value questions with hints, then print a practice sheet and fold the answer key under. This short lesson works without a physical abacus or a sign-in. Answers stay on the page.
+
 ## Try a first exercise
 
 1. Select **Start Training**.

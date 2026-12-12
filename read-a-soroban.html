@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to read a Japanese abacus | 5 free soroban questions</title>
+<meta name="description" content="Learn to read tens and ones on a Japanese abacus. Try five illustrated questions with hints, then print the practice sheet and answer key. No account needed.">
+<link rel="canonical" href="https://suaverider.github.io/soroban-sensei/read-a-soroban.html">
+<meta name="theme-color" content="#f8f7f1">
+<meta property="og:title" content="Is it 27 or 72? Read your first soroban">
+<meta property="og:description" content="Five illustrated place-value questions with hints and a free printable.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://suaverider.github.io/soroban-sensei/read-a-soroban.html">
+<style>
+:root{--text:#132f37;--deep:#10353c;--teal:#096356;--orange:#b83e12;--dim:#455d62;--rule:#c8d4ce;--paper:#f8f7f1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:1.08rem/1.55 system-ui,sans-serif}
+main,header,footer{width:min(63rem,90%);margin:auto}header,footer,.brand,.actions{display:flex;align-items:center;justify-content:space-between;gap:.85rem;flex-wrap:wrap}
+header,footer{padding:1.1rem 0;font-size:.94rem}header{border-bottom:1px solid var(--rule)}
+a{font-weight:650;color:var(--teal);text-underline-offset:.22rem}a:hover{color:var(--orange)}.brand{font-weight:800;gap:.6rem;text-decoration:none;color:var(--text)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(2rem,5.5vw,3.3rem);margin:1.5rem 0 .65rem}h2{font-size:clamp(2.2rem,5.5vw,3.5rem)}h2 span{font-variant-numeric:lining-nums}
+.intro{max-width:49rem;color:var(--dim);font-size:1.08rem}.intro b{color:var(--text)}.meta{letter-spacing:.125em;color:var(--teal);font-size:.85rem;font-weight:800;margin-bottom:.55rem}
+.lesson{border:1px solid var(--rule);border-radius:1.4rem;overflow:hidden;background:white;margin:1.45rem 0 1rem;box-shadow:0 6px 0 #17343609}
+.question{display:grid;grid-template-columns:43% 57%}.board{background:#e5eee9;display:grid;place-items:center;padding:1.25rem;position:relative}
+.board svg{display:block;width:100%;max-width:18rem;height:auto}.frame,.beam{fill:var(--deep)}.interior{fill:#f8fbf7}.wire{stroke:#597276;stroke-width:5}
+.parked path{stroke:#72868a;stroke-width:1.6;fill:#fcfdfb}.parked .facet{fill:#e2e9e7;stroke:none}
+.engaged path{fill:#cf4716;stroke:#95310d;stroke-width:1.5}.engaged .facet{fill:#ff9053;stroke:none}
+.pin{fill:#fff}svg text{font:700 18px system-ui,sans-serif;fill:var(--text);text-anchor:middle}
+.pick{padding:clamp(1.7rem,3.4vw,2.55rem);align-self:center}.options{display:flex;gap:1rem;margin:1.2rem 0 .95rem}
+button{cursor:pointer;background:white;border:1.7px solid var(--teal);color:var(--teal);border-radius:.75rem;padding:.7rem 1rem;min-height:2.9rem;font:inherit;font-weight:750}
+.options button{flex:1 1 0;font-size:1.8rem;padding:.57rem .5rem;min-width:3rem}
+button:hover{background:#e8f4ef}button[aria-disabled=true]{cursor:default}button.right,.go{background:var(--teal);color:white}.go:hover{background:var(--deep)}
+button.miss{border-color:var(--orange);color:var(--orange);background:#fff3e8}
+.note{font-size:1rem;max-width:28rem;color:var(--dim)}.hint{color:#923312}.why strong{color:#00604d}.go{margin-top:1rem}
+#complete{padding:2rem}#complete p{margin:.7rem 0 1rem}#complete h2{font-size:2.1rem}.actions{justify-content:flex-start}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;margin:1.55rem 0 2rem;padding:.35rem .2rem 0}
+h3{font-size:1.15rem;line-height:1.3;margin-bottom:.45rem}.bottom p{font-size:1rem;color:var(--dim);margin-bottom:.75rem}
+#print{font-size:.95rem;padding:.5rem .8rem}.adults{border-left:1px solid var(--rule);padding-left:2.4rem}
+footer{color:var(--dim);border-top:1px solid var(--rule);font-size:.9rem}.printonly,[hidden]{display:none!important}
+:focus-visible{outline:3px solid #b33a12;outline-offset:4px}h2:focus{outline:0}
+@media(max-width:720px){
+main,header,footer{width:92%}header{padding:.8rem 0;font-size:.88rem;gap:.5rem}
+h1{font-size:clamp(1.7rem,6.8vw,2.35rem);margin:1rem 0 .4rem}
+.intro{font-size:1rem;line-height:1.42}.lesson{margin:.9rem 0}.question{grid-template-columns:1fr}
+.board{padding:.35rem}.board svg{max-width:clamp(9.8rem,27vh,14rem)}
+.pick{padding:1rem 1.1rem 1.3rem}.options{margin:.7rem 0}.options button{padding:.35rem}.meta{font-size:.78rem;margin-bottom:.2rem}
+h2{font-size:2rem}.bottom{grid-template-columns:1fr;gap:1.15rem;margin:1.2rem 0}.adults{border-left:0;border-top:1px solid var(--rule);padding:1.15rem 0 0}}
+@media print{
+@page{size:portrait;margin:13mm}
+body{background:white;color:#111;font:12pt/1.35 Arial,sans-serif}main{width:100%}
+header,footer,.lesson,.bottom,noscript{display:none!important}h1{font-size:24pt;margin:0 0 6pt}.intro{font-size:11pt;color:#111}
+.printonly{display:block!important}.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;margin:7mm 0}
+.sheet div{text-align:center;break-inside:avoid}.sheet svg{display:block;margin:0 auto 2mm;width:42mm}
+.engaged path,.beam,.frame{fill:#111;stroke:#111}.parked path,.interior{fill:#fff;stroke:#333}.bead .facet{display:none}
+.key{padding-top:3mm;border-top:1px dashed #333;font-size:10pt}.sheet strong{font-size:12pt}
+}
+</style>
+</head>
+<body>
+<header><a href="./" class="brand"><svg width="29" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="6" fill="#10353c"/><path stroke="white" d="M10 5V25M20 5V25M4 14H26"/><path stroke="#ff9560" stroke-width="4" d="M6 18H14M6 23H14M16 10H24"/><path stroke="white" stroke-width="4" d="M6 7H14M16 23H24"/></svg>Soroban Sensei</a><a href="./">Full trainer</a></header>
+<main>
+<h1>How to read a Japanese abacus</h1>
+<p class="intro">On a soroban, count only the beads pushed toward the center bar. On each rod, the upper bead counts as <b>5</b> and each lower bead as <b>1</b>. Read <b>tens on the left</b> and <b>ones on the right</b>.</p>
+<div class="lesson">
+<section class="question"  data-right="27" aria-labelledby="q0">
+<div class="board"><svg viewBox="0 0 260 286" role="img" aria-label="Tens rod, upper bead away, 2 lower beads up. Ones rod, upper bead down, 2 lower beads up." xmlns="http://www.w3.org/2000/svg">
+<rect class="frame" x="10" y="14" width="240" height="240" rx="12"/><rect class="interior" x="25" y="29" width="210" height="210" rx="3"/>
+<g transform="translate(78,0)" data-place="tens" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,201)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g><g transform="translate(182,0)" data-place="ones" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,85)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,201)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g>
+<rect class="beam" x="18" y="96" width="224" height="12"/><circle cx="182" cy="102" r="3.1" class="pin"/>
+<text x="78" y="280">Tens</text><text x="182" y="280">Ones</text></svg></div>
+<div class="pick">
+<p class="meta">READ THE RODS &nbsp; 1 / 5</p>
+<h2 id="q0" tabindex="-1">Is it <span>27</span> or <span>72</span>?</h2>
+<div class="options"><button type="button" value="27" aria-label="Answer 27">27</button><button type="button" value="72" aria-label="Answer 72">72</button></div>
+<div class="note" role="status"><p class="prompt">Pick a number to check your answer.</p><p class="hint" hidden>Start with the left rod. Two lower beads are up. How many tens is that?</p><p class="why" hidden><strong>Yes, 27.</strong> Count the two lower beads on the left as two tens. On the right, the upper bead and two lower beads make seven ones.</p></div>
+<button type="button" class="go" hidden>Next question</button></div></section>
+<section class="question" hidden data-right="40" aria-labelledby="q1">
+<div class="board"><svg viewBox="0 0 260 286" role="img" aria-label="Tens rod, upper bead away, 4 lower beads up. Ones rod, upper bead away, 0 lower beads up." xmlns="http://www.w3.org/2000/svg">
+<rect class="frame" x="10" y="14" width="240" height="240" rx="12"/><rect class="interior" x="25" y="29" width="210" height="210" rx="3"/>
+<g transform="translate(78,0)" data-place="tens" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,163)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,185)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g><g transform="translate(182,0)" data-place="ones" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,157)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,179)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,201)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g>
+<rect class="beam" x="18" y="96" width="224" height="12"/><circle cx="182" cy="102" r="3.1" class="pin"/>
+<text x="78" y="280">Tens</text><text x="182" y="280">Ones</text></svg></div>
+<div class="pick">
+<p class="meta">READ THE RODS &nbsp; 2 / 5</p>
+<h2 id="q1" tabindex="-1">Is it <span>4</span> or <span>40</span>?</h2>
+<div class="options"><button type="button" value="4" aria-label="Answer 4">4</button><button type="button" value="40" aria-label="Answer 40">40</button></div>
+<div class="note" role="status"><p class="prompt">Pick a number to check your answer.</p><p class="hint" hidden>The rod on the right is empty. Keep a zero in its place.</p><p class="why" hidden><strong>Yes, 40.</strong> Four lower beads on the left make four tens. The right rod has no beads at the bar, so keep the zero in the ones place.</p></div>
+<button type="button" class="go" hidden>Next question</button></div></section>
+<section class="question" hidden data-right="35" aria-labelledby="q2">
+<div class="board"><svg viewBox="0 0 260 286" role="img" aria-label="Tens rod, upper bead away, 3 lower beads up. Ones rod, upper bead down, 0 lower beads up." xmlns="http://www.w3.org/2000/svg">
+<rect class="frame" x="10" y="14" width="240" height="240" rx="12"/><rect class="interior" x="25" y="29" width="210" height="210" rx="3"/>
+<g transform="translate(78,0)" data-place="tens" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,163)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g><g transform="translate(182,0)" data-place="ones" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,85)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,157)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,179)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,201)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g>
+<rect class="beam" x="18" y="96" width="224" height="12"/><circle cx="182" cy="102" r="3.1" class="pin"/>
+<text x="78" y="280">Tens</text><text x="182" y="280">Ones</text></svg></div>
+<div class="pick">
+<p class="meta">READ THE RODS &nbsp; 3 / 5</p>
+<h2 id="q2" tabindex="-1">Is it <span>35</span> or <span>53</span>?</h2>
+<div class="options"><button type="button" value="35" aria-label="Answer 35">35</button><button type="button" value="53" aria-label="Answer 53">53</button></div>
+<div class="note" role="status"><p class="prompt">Pick a number to check your answer.</p><p class="hint" hidden>The upper bead on the right counts as five ones. Which number ends in five?</p><p class="why" hidden><strong>Yes, 35.</strong> Three tens on the left and the upper bead alone on the right make thirty-five.</p></div>
+<button type="button" class="go" hidden>Next question</button></div></section>
+<section class="question" hidden data-right="80" aria-labelledby="q3">
+<div class="board"><svg viewBox="0 0 260 286" role="img" aria-label="Tens rod, upper bead down, 3 lower beads up. Ones rod, upper bead away, 0 lower beads up." xmlns="http://www.w3.org/2000/svg">
+<rect class="frame" x="10" y="14" width="240" height="240" rx="12"/><rect class="interior" x="25" y="29" width="210" height="210" rx="3"/>
+<g transform="translate(78,0)" data-place="tens" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,85)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,163)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g><g transform="translate(182,0)" data-place="ones" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,157)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,179)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,201)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g>
+<rect class="beam" x="18" y="96" width="224" height="12"/><circle cx="182" cy="102" r="3.1" class="pin"/>
+<text x="78" y="280">Tens</text><text x="182" y="280">Ones</text></svg></div>
+<div class="pick">
+<p class="meta">READ THE RODS &nbsp; 4 / 5</p>
+<h2 id="q3" tabindex="-1">Is it <span>30</span> or <span>80</span>?</h2>
+<div class="options"><button type="button" value="30" aria-label="Answer 30">30</button><button type="button" value="80" aria-label="Answer 80">80</button></div>
+<div class="note" role="status"><p class="prompt">Pick a number to check your answer.</p><p class="hint" hidden>Include the upper bead on the left. It has moved down to the bar.</p><p class="why" hidden><strong>Yes, 80.</strong> The left rod has five plus three, making eight tens. The right rod is clear.</p></div>
+<button type="button" class="go" hidden>Next question</button></div></section>
+<section class="question" hidden data-right="49" aria-labelledby="q4">
+<div class="board"><svg viewBox="0 0 260 286" role="img" aria-label="Tens rod, upper bead away, 4 lower beads up. Ones rod, upper bead down, 4 lower beads up." xmlns="http://www.w3.org/2000/svg">
+<rect class="frame" x="10" y="14" width="240" height="240" rx="12"/><rect class="interior" x="25" y="29" width="210" height="210" rx="3"/>
+<g transform="translate(78,0)" data-place="tens" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,163)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,185)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g><g transform="translate(182,0)" data-place="ones" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,85)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,163)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,185)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g>
+<rect class="beam" x="18" y="96" width="224" height="12"/><circle cx="182" cy="102" r="3.1" class="pin"/>
+<text x="78" y="280">Tens</text><text x="182" y="280">Ones</text></svg></div>
+<div class="pick">
+<p class="meta">READ THE RODS &nbsp; 5 / 5</p>
+<h2 id="q4" tabindex="-1">Is it <span>94</span> or <span>49</span>?</h2>
+<div class="options"><button type="button" value="94" aria-label="Answer 94">94</button><button type="button" value="49" aria-label="Answer 49">49</button></div>
+<div class="note" role="status"><p class="prompt">Pick a number to check your answer.</p><p class="hint" hidden>The upper bead is down only on the right. Which rod shows nine?</p><p class="why" hidden><strong>Yes, 49.</strong> Four lower beads on the left give four tens. On the right, five plus four gives nine ones.</p></div>
+<button type="button" class="go" hidden>Finish lesson</button></div></section>
+<section id="complete" hidden><p class="meta">ALL FIVE COMPLETE</p><h2 tabindex="-1">You read both rods.</h2><p>Try making 72 from 27. The two lower beads on each rod stay put. Move the upper bead away on the right, then bring it in on the left.</p>
+<div class="actions"><button type="button" id="again">Try again</button><a href="./">Practice in the free trainer</a></div></section>
+</div>
+<noscript>Turn on JavaScript to check your answers. The first picture shows two tens and seven ones, or 27. You can also print this page for all five exercises and answers.</noscript>
+<section class="bottom">
+<div><h3>Try it on paper</h3><p>Print all five pictures with the answer key. Fold the key under and explain each number aloud. You can do this without a physical abacus.</p><button type="button" id="print">Print free practice sheet</button></div>
+<div class="adults"><h3>For parents and adult learners</h3><p>Have a physical soroban? The seven-day workbook goes from reading beads to adding across ten. It includes Letter and A4 pages, answers and an offline desktop trainer for individual use.</p>
+<p><a href="https://payhip.com/preview/mFP0e" rel="noopener" referrerpolicy="origin">See the free Day 1 PDF</a></p>
+<p><a href="https://payhip.com/b/mFP0e" rel="noopener" referrerpolicy="origin">View the $5 workbook on Payhip</a> · One-time purchase</p></div>
+</section>
+<section class="printonly"><p>Write each number below its picture. Count the filled beads. Outlined beads are parked.</p><div class="sheet"><div><svg viewBox="0 0 260 286" role="img" aria-label="Tens rod, upper bead away, 2 lower beads up. Ones rod, upper bead down, 2 lower beads up." xmlns="http://www.w3.org/2000/svg">
+<rect class="frame" x="10" y="14" width="240" height="240" rx="12"/><rect class="interior" x="25" y="29" width="210" height="210" rx="3"/>
+<g transform="translate(78,0)" data-place="tens" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,201)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g><g transform="translate(182,0)" data-place="ones" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,85)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,201)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g>
+<rect class="beam" x="18" y="96" width="224" height="12"/><circle cx="182" cy="102" r="3.1" class="pin"/>
+<text x="78" y="280">Tens</text><text x="182" y="280">Ones</text></svg><strong>1. &nbsp; ______</strong></div><div><svg viewBox="0 0 260 286" role="img" aria-label="Tens rod, upper bead away, 4 lower beads up. Ones rod, upper bead away, 0 lower beads up." xmlns="http://www.w3.org/2000/svg">
+<rect class="frame" x="10" y="14" width="240" height="240" rx="12"/><rect class="interior" x="25" y="29" width="210" height="210" rx="3"/>
+<g transform="translate(78,0)" data-place="tens" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,163)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,185)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g><g transform="translate(182,0)" data-place="ones" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,157)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,179)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,201)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g>
+<rect class="beam" x="18" y="96" width="224" height="12"/><circle cx="182" cy="102" r="3.1" class="pin"/>
+<text x="78" y="280">Tens</text><text x="182" y="280">Ones</text></svg><strong>2. &nbsp; ______</strong></div><div><svg viewBox="0 0 260 286" role="img" aria-label="Tens rod, upper bead away, 3 lower beads up. Ones rod, upper bead down, 0 lower beads up." xmlns="http://www.w3.org/2000/svg">
+<rect class="frame" x="10" y="14" width="240" height="240" rx="12"/><rect class="interior" x="25" y="29" width="210" height="210" rx="3"/>
+<g transform="translate(78,0)" data-place="tens" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,163)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g><g transform="translate(182,0)" data-place="ones" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,85)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,157)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,179)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,201)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g>
+<rect class="beam" x="18" y="96" width="224" height="12"/><circle cx="182" cy="102" r="3.1" class="pin"/>
+<text x="78" y="280">Tens</text><text x="182" y="280">Ones</text></svg><strong>3. &nbsp; ______</strong></div><div><svg viewBox="0 0 260 286" role="img" aria-label="Tens rod, upper bead down, 3 lower beads up. Ones rod, upper bead away, 0 lower beads up." xmlns="http://www.w3.org/2000/svg">
+<rect class="frame" x="10" y="14" width="240" height="240" rx="12"/><rect class="interior" x="25" y="29" width="210" height="210" rx="3"/>
+<g transform="translate(78,0)" data-place="tens" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,85)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,163)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g><g transform="translate(182,0)" data-place="ones" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,157)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,179)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,201)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,223)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g>
+<rect class="beam" x="18" y="96" width="224" height="12"/><circle cx="182" cy="102" r="3.1" class="pin"/>
+<text x="78" y="280">Tens</text><text x="182" y="280">Ones</text></svg><strong>4. &nbsp; ______</strong></div><div><svg viewBox="0 0 260 286" role="img" aria-label="Tens rod, upper bead away, 4 lower beads up. Ones rod, upper bead down, 4 lower beads up." xmlns="http://www.w3.org/2000/svg">
+<rect class="frame" x="10" y="14" width="240" height="240" rx="12"/><rect class="interior" x="25" y="29" width="210" height="210" rx="3"/>
+<g transform="translate(78,0)" data-place="tens" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,48)" class="bead parked"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,163)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,185)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g><g transform="translate(182,0)" data-place="ones" class="rod"><path d="M0 29V241" class="wire"/><g transform="translate(0,85)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,119)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,141)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,163)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g><g transform="translate(0,185)" class="bead engaged"><path d="M-31 0-14-10H14L31 0 14 10H-14Z"/><path class="facet" d="M-27 0-13-8H13L27 0Z"/></g></g>
+<rect class="beam" x="18" y="96" width="224" height="12"/><circle cx="182" cy="102" r="3.1" class="pin"/>
+<text x="78" y="280">Tens</text><text x="182" y="280">Ones</text></svg><strong>5. &nbsp; ______</strong></div></div><div class="key"><strong>Fold under to hide the answers</strong><p>1) 27 &nbsp; &bull; &nbsp; 2) 40 &nbsp; &bull; &nbsp; 3) 35 &nbsp; &bull; &nbsp; 4) 80 &nbsp; &bull; &nbsp; 5) 49</p><p>Soroban Sensei &nbsp; / &nbsp; suaverider.github.io/soroban-sensei/read-a-soroban.html</p></div></section>
+</main>
+<footer><span>Soroban Sensei &nbsp; / &nbsp; Place value</span><span>No sign-in. Answers stay on this page.</span></footer>
+<script>
+'use strict';
+const cards = Array.from(document.querySelectorAll('.question'));
+const finish = document.querySelector('#complete');
+function show(card, message){
+  for (const p of card.querySelectorAll('.note p')) p.hidden = !p.classList.contains(message);
+}
+function openCard(card){
+  card.hidden = false;
+  card.querySelector('h2').focus({preventScroll:true});
+  card.scrollIntoView({block:'nearest'});
+}
+cards.forEach((card,i)=>{
+  const next = card.querySelector('.go');
+  const buttons = card.querySelectorAll('.options button');
+  for (const button of buttons) button.addEventListener('click',()=>{
+    if(!next.hidden)return;
+    if(button.value===card.dataset.right){
+      for(const choice of buttons){
+        choice.classList.remove('miss');
+        choice.setAttribute('aria-disabled','true');
+      }
+      button.classList.add('right');
+      show(card,'why');
+      next.hidden = false;
+      next.scrollIntoView({block:'nearest'});
+    } else {
+      button.classList.add('miss');
+      show(card,'hint');
+    }
+  });
+  next.addEventListener('click',()=>{
+    card.hidden = true;
+    openCard(cards[i+1]||finish);
+  });
+});
+document.querySelector('#again').addEventListener('click',()=>{
+  finish.hidden = true;
+  for (const card of cards) {
+    card.querySelector('.go').hidden = true;
+    show(card,'prompt');
+    for(const btn of card.querySelectorAll('.options button')){
+      btn.classList.remove('miss','right');
+      btn.removeAttribute('aria-disabled');
+    }
+  }
+  openCard(cards[0]);
+});
+document.querySelector('#print').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>
