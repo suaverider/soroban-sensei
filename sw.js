@@ -1,6 +1,6 @@
 /* Soroban Sensei stores its own offline trainer, lesson and icons. */
 const CACHE_PREFIX = 'soroban-sensei-';
-const CACHE = CACHE_PREFIX + 'v7';
+const CACHE = CACHE_PREFIX + 'v8';
 const CORE = new Set([
   './',
   './index.html',
