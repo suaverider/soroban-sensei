@@ -2154,6 +2154,13 @@ return{numbers:nums,answer:sum};
 }
 /* -- Bead Reading mode -- */
 let beadReadAnswer=0;
+const guidedBeadWidths=new Set();
+// A pending countdown or answer review belongs to one practice session.
+let anzanSession=0;
+function queueAnzan(callback,delay){
+const session=anzanSession;
+return setTimeout(()=>{if(session===anzanSession&&running) callback()},delay);
+}
 function nextBeadReading(){
 if(routinePhaseEnding) return; // block stale setTimeout from previous phase
 if(!running&&!routineActive) return;
@@ -2194,6 +2201,7 @@ const val=$('#anzanInput').value.trim();if(!val) return;
 const v=Number(val);if(isNaN(v)) return;
 $('#anzanAnswerRow').style.display='none';
 anzanTotalVal++;azRoundNum++;
+if(activePhaseKey()==='beadread') guidedBeadWidths.add(beadReadDisplayCols);
 const ok=v===beadReadAnswer;
 if(ok){anzanCorrectVal++;azRoundCorrect++;anzanStreak++;
 if(anzanStreak>anzanBestStreak) anzanBestStreak=anzanStreak;
@@ -2212,19 +2220,19 @@ const cfg=AZ_CURRICULUM[azSelectedLevel];
 $('#anzanRoundDisplay').textContent=brStandaloneCols?(azRoundNum+'/∞'):(azRoundNum+'/'+cfg.passOf);
 if(brStandaloneCols){
 // Quick Bead Reading: endless, continuous, no levels, no pass/fail
-if(ok){setTimeout(nextBeadReading,600)}
+if(ok){queueAnzan(nextBeadReading,600)}
 else{
 const container=$('#anzanNumber');
 renderBeadReadingValue(beadReadAnswer,container,false);
 $('#anzanAnswerRow').style.display='none';
-setTimeout(nextBeadReading,1700);
+queueAnzan(nextBeadReading,1700);
 }
 return;
 }
 if(routineActive){
 // During guided routine: just keep cycling bead reading, never change levels
 if(ok){
-setTimeout(nextBeadReading,500);
+queueAnzan(nextBeadReading,500);
 } else {
 // Show correct beads briefly then continue
 const container=$('#anzanNumber');
@@ -2238,7 +2246,7 @@ return;
 // Standalone mode below
 if(azRoundNum>=cfg.passOf){
 const passed=azRoundCorrect>=cfg.passReq;
-setTimeout(()=>{
+queueAnzan(()=>{
 $('#anzanFeedback').className='feedback '+(passed?'correct':'wrong');
 $('#anzanFeedback').textContent=passed?'Level passed! '+azRoundCorrect+'/'+cfg.passOf+' correct.':'Not quite: '+azRoundCorrect+'/'+cfg.passOf+'. Need '+cfg.passReq+'. Try again!';
 $('#anzanAnswerRow').style.display='none';
@@ -2249,7 +2257,7 @@ azRoundNum=0;azRoundCorrect=0;
 },800);
 return;
 }
-if(ok&&anzanAutoNext) setTimeout(nextBeadReading,500);
+if(ok&&anzanAutoNext) queueAnzan(nextBeadReading,500);
 else if(ok){
 $('#anzanAnswerRow').style.display='none';
 $('#anzanNextBtn').classList.remove('hidden');$('#anzanNextBtn').textContent='Next';
@@ -2289,7 +2297,7 @@ anzanFirstRound=false;
 runCountdown(()=>flashAnzanNumber());
 } else {
 // Brief pause then start flashing - no countdown between rounds
-setTimeout(()=>flashAnzanNumber(),800);
+queueAnzan(()=>flashAnzanNumber(),800);
 }
 }
 function runCountdown(callback){
@@ -2297,10 +2305,10 @@ const cdEl=$('#anzanCountdown');cdEl.classList.remove('hidden');
 $('#anzanNumber').innerHTML='&nbsp;';
 const steps=['3','2','1','Go!'];let si=0;
 function tick(){
-if(anzanPaused){setTimeout(tick,100);return}
+if(anzanPaused){queueAnzan(tick,100);return}
 if(si>=steps.length){cdEl.classList.add('hidden');callback();return}
 cdEl.textContent=steps[si];cdEl.style.animation='none';cdEl.offsetHeight;cdEl.style.animation='countPulse .7s ease';
-si++;setTimeout(tick,si===steps.length?400:700);
+si++;queueAnzan(tick,si===steps.length?400:700);
 }
 tick();
 }
@@ -2329,7 +2337,7 @@ const aRate=anzanAudioPace==='slow'?0.9:anzanAudioPace==='fast'?1.1:1;
 const gap=Math.max(250,Math.round((speed-1200)*paceMult));
 speakNumber(spoken,aRate,()=>{
 if(anzanPaused||!anzanAudioMode||!running) return;
-anzanTimer=setTimeout(()=>{
+anzanTimer=queueAnzan(()=>{
 if(anzanPaused||!anzanAudioMode||!running) return;
 anzanIdx++;if(!anzanPaused) flashAnzanNumber();
 },gap);
@@ -2344,9 +2352,9 @@ numEl.style.color=item.op==='+'?'var(--teal)':'var(--accent2)';
 const dots=$('#anzanDots').querySelectorAll('.anzan-dot');
 dots.forEach((d,i)=>{d.className='anzan-dot';if(i<anzanIdx) d.classList.add('shown');if(i===anzanIdx) d.classList.add('current')});
 const showTime=Math.max(300,speed-200);
-anzanTimer=setTimeout(()=>{
+anzanTimer=queueAnzan(()=>{
 numEl.style.opacity='0';
-setTimeout(()=>{anzanIdx++;if(!anzanPaused) flashAnzanNumber()},200);
+queueAnzan(()=>{anzanIdx++;if(!anzanPaused) flashAnzanNumber()},200);
 },showTime);
 }
 function submitAnzan(){
@@ -2376,15 +2384,15 @@ $('#anzanRoundDisplay').textContent=azRoundNum+'/'+(freeMode?'∞':cfg.passOf);
 $('#anzanAnswerRow').style.display='none';
 // Quick Practice: never change level, never gate — just keep flowing into the next one.
 if(freeMode){
-if(ok) setTimeout(()=>nextAnzanRound(),700);
-else setTimeout(()=>nextAnzanRound(),1700); // brief pause so the correct answer is visible
+if(ok) queueAnzan(()=>nextAnzanRound(),700);
+else queueAnzan(()=>nextAnzanRound(),1700); // brief pause so the correct answer is visible
 return;
 }
 // Check if round set complete
 if(azRoundNum>=cfg.passOf){
 const passed=azRoundCorrect>=cfg.passReq;
 if(!ok) showAnzanReview();
-setTimeout(()=>{
+queueAnzan(()=>{
 $('#anzanFeedback').className='feedback '+(passed?'correct':'wrong');
 if(routineActive){
 // During guided routine: auto-fluctuate based on performance
@@ -2415,7 +2423,7 @@ $('#anzanFeedback').textContent='Holding at '+guidedLevelText(azSelectedLevel)+'
 }
 azRoundNum=0;azRoundCorrect=0;
 // Auto-continue after brief pause
-setTimeout(()=>nextAnzanRound(),1200);
+queueAnzan(()=>nextAnzanRound(),1200);
 } else {
 // Standalone mode: allow level-up on pass, drop-back on consecutive fails
 $('#anzanFeedback').textContent=passed?'✔ Level passed! '+azRoundCorrect+'/'+cfg.passOf+' correct!':'Need '+cfg.passReq+'/'+cfg.passOf+'. Got '+azRoundCorrect+'. Try again!';
@@ -2444,7 +2452,7 @@ return;
 }
 if(ok){
 // Correct: auto-advance during the guided routine, or when the user enabled it
-if(anzanAutoNext||routineActive) setTimeout(()=>nextAnzanRound(),600);
+if(anzanAutoNext||routineActive) queueAnzan(()=>nextAnzanRound(),600);
 else{
 $('#anzanNextBtn').classList.remove('hidden');
 $('#anzanNextBtn').textContent='Next Round';
@@ -2507,6 +2515,8 @@ $('#anzanStreakVal').textContent=anzanStreak;$('#anzanBestStreakVal').textConten
 }
 /* -- Anzan session management -- */
 function startAnzan(){
+anzanSession++;
+$('#anzanCountdown').classList.add('hidden');
 anzanCorrectVal=0;anzanTotalVal=0;anzanStreak=0;anzanBestStreak=0;
 azRoundNum=0;azRoundCorrect=0;anzanFirstRound=true;azConsecutiveFails=0;azConsecutivePasses=0;
 anzanTimeLeft=anzanNoLimit?0:minutes*60;anzanElapsed=0;anzanPaused=false;
@@ -2537,6 +2547,7 @@ if(cfg.type==='beadRead') nextBeadReading();
 else nextAnzanRound();
 }
 function endAnzan(){
+anzanSession++;
 cancelSpeech();anzanAudioMode=false;
 if(routineActive){showToast('Phase complete, moving to next...','var(--teal)');onRoutinePhaseEnd();return}
 const elapsed=anzanNoLimit?anzanElapsed:Math.max(0,minutes*60-anzanTimeLeft);
@@ -3007,7 +3018,7 @@ $('#azRevNext').addEventListener('click',()=>{if(azReviewStepIdx<azIntermediateS
 $('#anzanEndBtn').addEventListener('click',endAnzan);
 $('#anzanHomeBtn').addEventListener('click',()=>{
 if(routineActive){if(confirm('End the guided routine and go back home?')) endGuidedRoutine();return}
-running=false;anzanPaused=false;
+anzanSession++;running=false;anzanPaused=false;
 cancelSpeech();anzanAudioMode=false;
 brStandaloneCols=null;
 anzanFreeConfig=null;
@@ -3193,6 +3204,7 @@ running=true;
 updateClockDisplay(clockEl,routinePhaseTime);
 beginProblem();
 } else if(phase.key==='beadread'){
+guidedBeadWidths.clear();
 azSelectedLevel=0; // bead reading is always level 0
 anzanFreeConfig=null;anzanNoLimit=false;
 minutes=Math.ceil(routinePhaseTime/60);
@@ -3244,9 +3256,13 @@ setLiveProblemUI(false);
 resetSprintStats();nextSprint();
 }
 }
-function onRoutinePhaseEnd(){
-if(!routineActive||!running||routinePhaseEnding) return;
-routinePhaseEnding=true; // block stale setTimeouts
+// One exit path for a timeout, skip, Home, Help, or End Routine.
+function finishRoutinePhase(){
+if(!routineActive||!running||routinePhaseEnding) return false;
+routinePhaseEnding=true;
+anzanSession++;
+$('#anzanCountdown').classList.add('hidden');
+clearTimeout(sprintAdvanceTimer);sprintAdvanceTimer=null;
 clearInterval(routineTimer);routineTimer=null;
 const elapsedSeconds=Math.max(0,(routineTimes||getRoutineTimes())[routinePhaseIdx]-routinePhaseTime);
 running=false;isPaused=false;anzanPaused=false;
@@ -3261,18 +3277,21 @@ setLiveProblemUI(true);
 $('#missedReworkArea').classList.add('hidden');
 $('#sp5').disabled=false;$('#sp10').disabled=false;
 pendingRework=null;
-// Save history for each phase type
+// Skipping a blank phase is not a zero score. A wrong answer still counts.
 const phase=ROUTINE_PHASES[routinePhaseIdx];
+const attempts=phase.key==='warmup'?total:
+  (phase.key==='complements10'||phase.key==='complements5')?spTotalVal:anzanTotalVal;
+if(!attempts) return true;
 const hist=loadHist();
 if(phase.key==='warmup'){
 const accVal=total>0?Math.round(correct/total*1000)/10:0;
-hist.push({date:todayISO(),mode:'guided-warmup',difficulty,elapsedSeconds,minutes:elapsedSeconds/60,accuracy:accVal,correct,total,hints:0,ppm:0,bestStreak:bestSessionStreak});
+hist.push({date:todayISO(),mode:'guided-warmup',difficulty,elapsedSeconds,minutes:elapsedSeconds/60,accuracy:accVal,correct,total,hints:hintsUsed,ppm:0,bestStreak:bestSessionStreak});
 if(guidedProfile){guidedProfile.warmupAcc=accVal;saveGuidedProfileState()}
 saveHist(hist);
 }
 if(phase.key==='beadread'){
 const accVal=anzanTotalVal>0?Math.round(anzanCorrectVal/anzanTotalVal*1000)/10:0;
-hist.push({date:todayISO(),mode:'guided-beadread',difficulty:routineDailyBeadCols+'-col',elapsedSeconds,minutes:elapsedSeconds/60,accuracy:accVal,correct:anzanCorrectVal,total:anzanTotalVal,hints:0,ppm:0,bestStreak:anzanBestStreak});
+hist.push({date:todayISO(),mode:'guided-beadread',difficulty:[...guidedBeadWidths].sort().join('/')+'-col',elapsedSeconds,minutes:elapsedSeconds/60,accuracy:accVal,correct:anzanCorrectVal,total:anzanTotalVal,hints:0,ppm:0,bestStreak:anzanBestStreak});
 if(guidedProfile){guidedProfile.beadAcc=accVal;saveGuidedProfileState()}
 saveHist(hist);
 }
@@ -3281,7 +3300,10 @@ const accVal=anzanTotalVal>0?Math.round(anzanCorrectVal/anzanTotalVal*1000)/10:0
 hist.push({date:todayISO(),mode:'guided-anzan',difficulty:'anzan-lv'+(azSelectedLevel+1),elapsedSeconds,minutes:elapsedSeconds/60,accuracy:accVal,correct:anzanCorrectVal,total:anzanTotalVal,hints:0,ppm:0,bestStreak:anzanBestStreak});
 if(guidedProfile){
 guidedProfile.anzanAcc=accVal;
+// Starting a level lower is a warm-up, not a demotion.
+if(azSelectedLevel!==routineDailyStartLevel){
 guidedProfile.anzanAnchor=Math.max(3,Math.min(AZ_CURRICULUM.length-1,azSelectedLevel));
+}
 guidedProfile.lastRun=todayISO();
 saveGuidedProfileState();
 deriveGuidedRoutinePlan();
@@ -3295,24 +3317,22 @@ hist.push({date:todayISO(),mode:'guided-audioanzan',difficulty:'audio-lv'+(azSel
 saveHist(hist);
 }
 if(phase.key==='complements10'||phase.key==='complements5'){
-hist.push({date:todayISO(),mode:'guided-'+phase.key,difficulty:phase.key==='complements10'?'sprint-10':'sprint-5',elapsedSeconds,minutes:elapsedSeconds/60,accuracy:spTotalVal>0?Math.round(spScoreVal/spTotalVal*1000)/10:0,correct:spScoreVal,total:spTotalVal,hints:0,ppm:0,bestStreak:0});
+hist.push({date:todayISO(),mode:'guided-'+phase.key,difficulty:phase.key==='complements10'?'sprint-10':'sprint-5',elapsedSeconds,minutes:elapsedSeconds/60,accuracy:spTotalVal>0?Math.round(spScoreVal/spTotalVal*1000)/10:0,correct:spScoreVal,total:spTotalVal,hints:0,ppm:0,bestStreak:bestSessionStreak});
 saveHist(hist);
 }
 $('#streakVal').textContent=calcStreak(loadHist());
-// Move to next phase
+return true;
+}
+function onRoutinePhaseEnd(){
+if(!finishRoutinePhase()) return;
 const nextIdx=routinePhaseIdx+1;
 if(nextIdx>=ROUTINE_PHASES.length){endGuidedRoutine();return}
 showPhaseTransition(nextIdx);
 }
 function endGuidedRoutine(){
-// If we bail out during the anzan phase, still save where we got to so tomorrow resumes there.
-const exitingPhase=ROUTINE_PHASES[routinePhaseIdx];
-if(exitingPhase&&exitingPhase.key==='anzan'&&guidedProfile){
-guidedProfile.anzanAnchor=Math.max(3,Math.min(AZ_CURRICULUM.length-1,azSelectedLevel));
-guidedProfile.lastRun=todayISO();
-saveGuidedProfileState();
-deriveGuidedRoutinePlan();
-}
+if(!routineActive) return;
+// Never re-score a finished phase or save the next one during its intro.
+if(routineTimer!==null) finishRoutinePhase();
 routineActive=false;routineTimes=null;routinePhaseEnding=false;
 if(routineTimer){clearInterval(routineTimer);routineTimer=null}
 running=false;isPaused=false;
@@ -3328,7 +3348,7 @@ setLiveProblemUI(true);
 $('#missedReworkArea').classList.add('hidden');
 // Show completion summary
 setScreen('setup');
-showToast('Routine complete. Next anzan start: '+guidedLevelText(routineDailyStartLevel)+'.','var(--gold)');
+showToast('Routine ended. Next anzan start: '+guidedLevelText(routineDailyStartLevel)+'.','var(--gold)');
 renderAzLevelGrid();
 renderHistory(loadHist());
 renderGuidedStatus();
