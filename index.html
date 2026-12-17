@@ -376,19 +376,20 @@ input:focus,button:focus{outline:2px solid var(--accent);outline-offset:2px}
 
 <div id="welcome">
 <div class="text-center">
-<div class="welcome-kicker">Offline Single-File Trainer</div>
+<div class="welcome-kicker">Free browser trainer &middot; No sign-in</div>
 <div class="welcome-logo">Soroban Sensei</div>
 <div class="welcome-tag">A focused 25-minute daily soroban routine for speed, accuracy, and mental visualization.</div>
 </div>
 
 <div class="welcome-hero">
 <p class="welcome-pitch">
-Built to feel like a complete practice session, not a loose pile of drills. One button starts a balanced routine that warms up your hands, sharpens bead recognition, trains mental soroban, and reinforces complements without guesswork.
+Read bead patterns, add numbers by sight or sound, and find the number that completes a pair. You can skip the warm-up if you don&rsquo;t have an abacus.
 </p>
 <p style="margin:12px 0 18px;font-size:1rem;line-height:1.55">New to the Japanese abacus? <a href="./read-a-soroban.html" style="color:var(--teal);font-weight:700;text-underline-offset:.17em">Try five free bead-reading questions</a> and print the practice sheet.</p>
 <div class="welcome-hero-cta">
-<span class="surface-note">Recommended Path</span>
-<span style="color:var(--ink3);font-size:.84rem">Run the guided routine once per day, then use standalone drills only when you want extra repetitions.</span>
+<button class="btn btn-gold" id="startNearTop" style="position:relative;min-height:46px;font-size:1rem;padding:12px 22px">Open practice menu &#x2192;</button>
+
+<span style="color:var(--ink3);font-size:.84rem">Choose Daily Course for a guided session or Free Practice for a single exercise.</span>
 </div>
 
 <div style="font-weight:700;color:var(--ink);margin-bottom:8px;font-size:.95rem">What&rsquo;s inside the daily routine:</div>
@@ -425,7 +426,7 @@ Built to feel like a complete practice session, not a loose pile of drills. One 
 </div>
 
 <div class="welcome-research">
-<b>What this is best for:</b> consistent soroban skill training, stronger bead recognition, and more reliable mental visualization. It is designed as deliberate practice, not as a broad claim about general brain improvement. <span style="font-size:.75rem;color:var(--ink3)">Individual results vary.</span>
+<b>For your first session</b><br>Try reading one rod at a time. An upper bead touching the bar counts as five. Each lower bead at the bar adds one.
 </div>
 
 <div class="welcome-research">
@@ -473,7 +474,7 @@ Have a physical soroban? Practice reading, adding and subtracting for seven days
 <a id="workbookWelcome" href="https://payhip.com/b/mFP0e" target="_blank" rel="noopener" referrerpolicy="origin">View the $5 workbook and trainer on Payhip</a></p>
 <div style="margin-top:14px"><a class="support-link hidden" id="supportWelcome" href="#" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-size:.92rem;font-weight:600">Adults 18+ can leave an optional tip on Ko-fi</a></div>
 <div style="color:var(--ink3);font-size:.8rem;margin-top:10px">Open the trainer in a browser on your phone, tablet, or computer.</div>
-<div style="color:var(--ink3);font-size:.75rem;margin-top:8px">Version <span id="welcomeVersion">v6.2.3</span><br><b>Recommended browsers:</b> Chrome or Edge for best results. Firefox also works. Safari may clear saved progress after 7 days of inactivity, so use the Export button to back up regularly.</div>
+<div style="color:var(--ink3);font-size:.75rem;margin-top:8px">Version <span id="welcomeVersion">v6.2.4</span><br><b>Recommended browsers:</b> Chrome or Edge for best results. Firefox also works. Safari may clear saved progress after 7 days of inactivity, so use the Export button to back up regularly.</div>
 </div>
 </div>
 
@@ -504,7 +505,7 @@ Have a physical soroban? Practice reading, adding and subtracting for seven days
 <div class="flex items-center gap-sm wrap">
 <div class="streak-badge" id="streakBadge"><span id="streakIcon">&#x1F525;</span> <span id="streakVal">0</span> day streak</div>
 <span id="pbBadge" class="pb-badge hidden">PB</span>
-<span class="version" id="buildBadge">v6.2.3</span>
+<span class="version" id="buildBadge">v6.2.4</span>
 <a class="support-link hidden" id="supportHeader" href="#" target="_blank" rel="noopener" aria-label="Optional Ko-fi tip for adults 18 and over" style="color:#000;background:linear-gradient(135deg,var(--gold),#ff9800);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px;text-decoration:none;white-space:nowrap">Tip (18+)</a>
 <a class="feedback-link hidden" id="feedbackHeader" href="#" title="Email feedback to the developer" style="color:var(--ink2);border:1px solid var(--ring2);font-weight:600;font-size:.8rem;padding:5px 12px;border-radius:999px;text-decoration:none;white-space:nowrap">&#x1F4AC; Feedback</a>
 <button class="btn btn-sm" id="helpBtn" aria-label="How to use Soroban Sensei" title="How to use" style="font-size:.85rem;padding:4px 10px;border-radius:999px">?</button>
@@ -572,7 +573,7 @@ Have a physical soroban? Practice reading, adding and subtracting for seven days
 </div>
 <div class="hub-card">
 <div class="hub-card-name">Bead Reading</div>
-<div class="hub-card-desc">A soroban bead pattern shows &mdash; type the number it represents. Keeps going.</div>
+<div class="hub-card-desc">Type the number shown by the beads. <a href="./read-a-soroban.html" style="color:var(--teal);text-underline-offset:.16em">Try five examples first</a>.</div>
 <div class="hub-row"><span class="hub-lbl">Size</span><div class="btn-group">
 <button class="btn btn-sm" data-hbbead="1">1 digit</button>
 <button class="btn btn-sm btn-active" data-hbbead="2">2 digit</button>
@@ -711,7 +712,7 @@ Select a level above to see details.
 <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--ring)">
 <div class="setup-label" style="margin-bottom:6px">Visualization Tip</div>
 <div style="font-size:.8rem;color:var(--ink3);line-height:1.6">
-<b style="color:var(--teal)">Eyes open.</b> Look at the number on screen. As you see it, picture your soroban&rsquo;s beads moving &mdash; don&rsquo;t try to &ldquo;see&rdquo; a perfect crystal-clear abacus image. At first it&rsquo;s fuzzy and that&rsquo;s fine. Focus on the <b>movement</b>: &ldquo;push 3 earth beads up.&rdquo; Some teachers recommend moving your thumb and index finger slightly in the air as if touching real beads &mdash; this bridges the physical and mental. With practice, the image gets clearer and the finger movements fade away. You&rsquo;re building a new brain pathway &mdash; it takes weeks, not days.
+<b style="color:var(--teal)">Eyes open.</b> Picture one move, such as sliding three lower beads toward the bar to show 3. Try it on a real abacus if you have one, then imagine the same move. Start with short sets and increase the pace when the movements feel familiar.
 </div>
 </div>
 <div class="flex wrap gap-md items-center" style="margin-top:8px">
@@ -992,7 +993,7 @@ Select a level above to see details.
 <div class="card-body" id="historyList"></div>
 </div>
 </div>
-<div class="footer">Soroban Sensei <span id="footerBuild">v6.2.3</span> &mdash; <a href="./read-a-soroban.html" style="color:var(--teal)">How to read a soroban</a>. Keyboard: Enter, H, R, S, Arrow keys. <a id="supportFooter" class="support-link hidden" href="#" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">Optional Ko-fi tip for adults (18+)</a> <a id="feedbackFooter" class="feedback-link hidden" href="#" style="color:var(--teal);text-decoration:none">&#x1F4AC; Send feedback</a></div>
+<div class="footer">Soroban Sensei <span id="footerBuild">v6.2.4</span> &mdash; <a href="./read-a-soroban.html" style="color:var(--teal)">How to read a soroban</a>. Keyboard: Enter, H, R, S, Arrow keys. <a id="supportFooter" class="support-link hidden" href="#" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">Optional Ko-fi tip for adults (18+)</a> <a id="feedbackFooter" class="feedback-link hidden" href="#" style="color:var(--teal);text-decoration:none">&#x1F4AC; Send feedback</a></div>
 <div class="card" style="margin:0 auto 24px;max-width:1200px">
 <div class="card-header" style="background:rgba(0,188,212,.08)"><span>Recommended Daily Routine (25 min) &mdash; select <span style="color:var(--gold)">Daily Course</span> to start.</span></div>
 <div class="card-body" style="font-size:.9rem;line-height:1.7;color:var(--ink2)">
@@ -1042,7 +1043,7 @@ intermediate:{label:'Intermediate (2-digit)',digits:2,chain:[4,5]},
 advanced:{label:'Advanced (3-digit)',digits:3,chain:[4,6]},
 expert:{label:'Expert (4-digit)',digits:4,chain:[5,7]}
 };
-const BUILD='v6.2.3';
+const BUILD='v6.2.4';
 const SUPPORT_URL='https://ko-fi.com/sorobansensei';
 // Startup can encounter damage saved by older versions. Keep damaged originals
 // untouched until the learner explicitly restores a checked backup.
@@ -1634,6 +1635,7 @@ function setScreen(which){
 clearTimeout(sprintAdvanceTimer);sprintAdvanceTimer=null;
 clearTimeout(multAdvanceTimer);multAdvanceTimer=null;
 $('#setup').classList.toggle('hidden',which!=='setup');
+$('#helpBtn').classList.toggle('hidden',which!=='setup');
 $('#live').classList.toggle('hidden',which!=='live');
 $('#anzanLive').classList.toggle('hidden',which!=='anzan');
 $('#multLive').classList.toggle('hidden',which!=='mult');
@@ -1883,7 +1885,7 @@ resetSprintStats();
 ensureKeypad();
 nextSprint();
 }
-function endSession(elapsedOverride){
+function endSession(elapsedOverride,historyMode){
 if(routineActive){
 // During guided routine, skip to next phase
 showToast('Phase complete, moving to next...','var(--teal)');
@@ -1899,6 +1901,11 @@ if(spTimerId){clearInterval(spTimerId);spTimerId=null}
 stopPlayback();
 const elapsed=Number.isFinite(elapsedOverride)?elapsedOverride:(stdNoLimit?stdElapsed:Math.max(0,minutes*60-timeLeft));
 stdNoLimit=false;
+if(total===0){
+setScreen('setup');
+showToast('No answers yet. Nothing was added to your history.','var(--gold)');
+return;
+}
 setScreen('summary');
 const accVal=total>0?Math.round(correct/total*1000)/10:0;
 const ppmVal=elapsed>0?Math.round(total/(elapsed/60)*10)/10:0;
@@ -1924,7 +1931,7 @@ accVal>=50?['Keep going! Every session builds your mental soroban.','Practice ma
 ['Tough session. Try the complement sprint to strengthen your basics.','Every expert was once a beginner. Keep practicing daily!','Slow down and focus on visualizing each bead movement.'];
 $('#sumMessage').textContent=msgs[randInt(0,msgs.length-1)];
 const hist=loadHist();
-hist.push({date:todayISO(),mode,difficulty,elapsedSeconds:elapsed,minutes:elapsed/60,accuracy:accVal,correct,total,hints:hintsUsed,ppm:ppmVal,bestStreak:bestSessionStreak});
+hist.push({date:todayISO(),mode:historyMode||mode,difficulty,elapsedSeconds:elapsed,minutes:elapsed/60,accuracy:accVal,correct,total,hints:hintsUsed,ppm:ppmVal,bestStreak:bestSessionStreak});
 saveHist(hist);
 $('#streakVal').textContent=calcStreak(hist);
 renderHistory(hist);
@@ -2556,6 +2563,7 @@ $('#anzanStreakVal').textContent=anzanStreak;$('#anzanBestStreakVal').textConten
 }
 /* -- Anzan session management -- */
 function startAnzan(){
+hintsUsed=0;sessionMisses=[];
 anzanSession++;
 $('#anzanCountdown').classList.add('hidden');
 anzanCorrectVal=0;anzanTotalVal=0;anzanStreak=0;anzanBestStreak=0;
@@ -2588,6 +2596,7 @@ if(cfg.type==='beadRead') nextBeadReading();
 else nextAnzanRound();
 }
 function endAnzan(){
+const historyMode=brStandaloneCols?'beadread':anzanAudioMode?'audioanzan':'anzan';
 anzanSession++;
 cancelSpeech();anzanAudioMode=false;
 if(routineActive){showToast('Phase complete, moving to next...','var(--teal)');onRoutinePhaseEnd();return}
@@ -2600,7 +2609,7 @@ if(anzanTimerId){clearInterval(anzanTimerId);anzanTimerId=null}
 if(anzanTimer){clearTimeout(anzanTimer);anzanTimer=null}
 correct=anzanCorrectVal;total=anzanTotalVal;
 timeLeft=anzanTimeLeft;bestSessionStreak=anzanBestStreak;currentStreak=anzanStreak;
-mode='anzan';endSession(elapsed);
+mode='anzan';endSession(elapsed,historyMode);
 }
 /* ===== MULTIPLICATION DRILL ===== */
 function getMultRange(){
@@ -2664,6 +2673,7 @@ $('#multPPMEl').textContent=ppmVal;
 multAdvanceTimer=setTimeout(nextMultProblem,ok?350:800);
 }
 function startMult(){
+hintsUsed=0;sessionMisses=[];bestSessionStreak=0;currentStreak=0;
 multCorrect=0;multTotal=0;multCount=0;
 multTimeLeft=minutes*60;
 multPaused=false;
@@ -2707,6 +2717,8 @@ hist.slice(-10).reverse().forEach(h=>{
 const row=document.createElement('div');
 row.className='history-item';
 const modeLabel=h.mode==='standard'?(DIFFICULTIES[h.difficulty]&&DIFFICULTIES[h.difficulty].label)||'Standard':
+h.mode==='beadread'?'Bead Reading':
+h.mode==='audioanzan'?'Listening Anzan':
 h.mode==='anzan'?'Anzan':
 h.mode==='multiplication'?'Multiplication':
 h.mode==='sprint10'?'Sprint 10':
@@ -3234,6 +3246,7 @@ guidedProfile=loadGuidedProfile();
 deriveGuidedRoutinePlan();
 stdNoLimit=false;anzanNoLimit=false;anzanFreeConfig=null;brStandaloneCols=null;
 routineActive=true;routinePhaseIdx=0;routinePhaseEnding=false;
+$('#helpBtn').classList.add('hidden');
 routineMissedThisPhase=[];
 // Always use fixed time allocation for guided routine:
 // 4 min warmup + 3 min bead reading + 10 min anzan + 5 min listening + 2 min friends of 10 + 1 min friends of 5 = 25 min
@@ -3380,7 +3393,7 @@ setLiveProblemUI(false);
 resetSprintStats();nextSprint();
 }
 }
-// One exit path for a timeout, skip, Home, Help, or End Routine.
+// One exit path for a timeout, skip, Home, or End Routine.
 function finishRoutinePhase(){
 if(!routineActive||!running||routinePhaseEnding) return false;
 routinePhaseEnding=true;
@@ -3552,9 +3565,19 @@ renderSaveStatus();
 /* ===== WELCOME SCREEN ===== */
 const welcomeEl=$('#welcome');
 const mainAppEl=$('#mainApp');
-function showWelcome(){if(routineActive){endGuidedRoutine()}welcomeEl.style.display='';mainAppEl.style.display='none'}
+function showWelcome(){
+if(routineActive || $('#setup').classList.contains('hidden')) return;
+welcomeEl.style.display='';mainAppEl.style.display='none';
+window.scrollTo(0,0);
+}
 function hideWelcome(){welcomeEl.style.display='none';mainAppEl.style.display='';try{localStorage.setItem('stp_seen','1')}catch(e){}}
-$('#welcomeStartBtn').addEventListener('click',hideWelcome);
+function openPracticeMenu(){
+hideWelcome();
+$('#hubDaily').focus({preventScroll:true});
+window.scrollTo(0,0);
+}
+$('#startNearTop').addEventListener('click',openPracticeMenu);
+$('#welcomeStartBtn').addEventListener('click',openPracticeMenu);
 $('#helpBtn').addEventListener('click',showWelcome);
 // Skip welcome for returning users
 try{if(localStorage.getItem('stp_seen')){hideWelcome()}else{showWelcome()}}catch(e){showWelcome()}
